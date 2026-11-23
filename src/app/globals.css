@@ -1,0 +1,80 @@
+/* Les utilitaires Tailwind et les styles de page partagent un ordre de cascade explicite. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "../styles/pages/home.css" layer(components);
+@import "../styles/pages/services.css" layer(components);
+@import "../styles/pages/activities.css" layer(components);
+@import "../styles/pages/news.css" layer(components);
+@import "../styles/pages/governance.css" layer(components);
+@import "../styles/pages/contact.css" layer(components);
+
+/* Les noms de couleur génèrent les utilitaires Tailwind de la marque, comme text-resis-blue. */
+@theme {
+  --color-resis-blue: #004080;
+  --color-resis-navy: #0b2035;
+  --color-resis-gold: #fcbf49;
+  --color-resis-surface: #f7f9fb;
+  --color-resis-ink: #2c3e4e;
+  --font-sans: "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  :root {
+    --primary: var(--color-resis-blue);
+    --primary-dark: var(--color-resis-navy);
+    --secondary: var(--color-resis-gold);
+    --secondary-dark: #f5a623;
+    --light: var(--color-resis-surface);
+    --dark: var(--color-resis-ink);
+    --gray: #666;
+    --white: #fff;
+    --shadow: 0 5px 20px rgb(0 0 0 / 8%);
+    --shadow-hover: 0 15px 35px rgb(0 0 0 / 12%);
+    --border-radius: 20px;
+    --transition: all 0.3s ease;
+    --header-height: 70px;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  * {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    @apply bg-resis-surface font-sans text-resis-ink;
+    line-height: 1.6;
+  }
+
+  /* Les ancres gardent un décalage vertical pour laisser la place à l’en-tête fixe. */
+  [id] {
+    scroll-margin-top: calc(var(--header-height) + 12px);
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  .site-container {
+    @apply mx-auto max-w-[1200px] px-5;
+  }
+}
+
+/* Animation utilisée par Reveal dans les composants interactifs. */
+@keyframes section-enter {
+  from {
+    opacity: 0.6;
+    translate: 0 15px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

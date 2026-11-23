@@ -1,0 +1,664 @@
+/* Styles du formulaire, de la carte et des réponses de la FAQ dans la page Contact. */
+:where(.page-contact) .page-header {
+  background:
+    linear-gradient(rgba(0, 64, 128, 0.85), rgba(0, 64, 128, 0.85)),
+    url("/image/accueil_resis.jpg") center/cover no-repeat;
+  color: white;
+  @apply text-center;
+  padding: 140px 20px 80px;
+  @apply mt-0;
+}
+
+:where(.page-contact) .header-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+:where(.page-contact) .page-header h1 {
+  font-size: 2.5rem;
+  @apply mb-[20px];
+}
+
+:where(.page-contact) .page-header h1 i {
+  color: var(--secondary);
+  margin-right: 15px;
+}
+
+:where(.page-contact) .page-header p {
+  font-size: 1.2rem;
+  opacity: 0.95;
+}
+
+:where(.page-contact) .contact-section {
+  padding: 70px 0;
+}
+
+:where(.page-contact) .contact-grid {
+  @apply grid;
+  grid-template-columns: 1fr 1fr;
+  @apply gap-[50px];
+}
+
+:where(.page-contact) .contact-form-container {
+  background: white;
+  padding: 35px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+}
+
+:where(.page-contact) .contact-form-container h2 {
+  color: var(--primary);
+  margin-bottom: 25px;
+  font-size: 1.5rem;
+}
+
+:where(.page-contact) .contact-form {
+  @apply flex flex-col gap-[20px];
+}
+
+:where(.page-contact) .form-row {
+  @apply grid;
+  grid-template-columns: 1fr 1fr;
+  @apply gap-[20px];
+}
+
+:where(.page-contact) .form-group {
+  @apply flex flex-col gap-[8px];
+}
+
+:where(.page-contact) .form-group label {
+  @apply font-semibold;
+  color: var(--dark);
+}
+
+:where(.page-contact) .form-group label i {
+  color: var(--secondary);
+  width: 20px;
+}
+
+:where(.page-contact) .form-group input,
+:where(.page-contact) .form-group select,
+:where(.page-contact) .form-group textarea {
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  font-family: inherit;
+  transition: var(--transition);
+}
+
+:where(.page-contact) .form-group input:focus,
+:where(.page-contact) .form-group select:focus,
+:where(.page-contact) .form-group textarea:focus {
+  outline: none;
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px rgba(252, 191, 73, 0.2);
+}
+
+:where(.page-contact) .form-group.checkbox {
+  @apply flex-row items-center;
+}
+
+:where(.page-contact) .form-group.checkbox input {
+  @apply w-auto mr-[10px];
+}
+
+:where(.page-contact) .btn-submit {
+  background: var(--primary);
+  color: white;
+  @apply p-[14px];
+  border: none;
+  border-radius: 40px;
+  @apply font-bold cursor-pointer;
+  transition: var(--transition);
+}
+
+:where(.page-contact) .btn-submit:hover {
+  background: #0059b3;
+  transform: scale(1.02);
+}
+
+:where(.page-contact) .action-buttons {
+  @apply flex;
+  gap: 15px;
+  @apply mb-[30px] flex-wrap;
+}
+
+:where(.page-contact) .action-btn {
+  flex: 1;
+  @apply flex flex-col items-center gap-[8px] p-[20px];
+  background: white;
+  border-radius: var(--border-radius);
+  @apply no-underline;
+  transition: var(--transition);
+  box-shadow: var(--shadow);
+  @apply text-center;
+}
+
+:where(.page-contact) .action-btn i {
+  font-size: 2rem;
+}
+
+:where(.page-contact) .action-btn span {
+  @apply font-semibold;
+}
+
+:where(.page-contact) .member-btn {
+  color: var(--primary);
+  border-top: 4px solid var(--primary);
+}
+
+:where(.page-contact) .member-btn:hover {
+  transform: translateY(-5px);
+  background: var(--primary);
+  color: white;
+}
+
+:where(.page-contact) .partner-btn {
+  color: var(--secondary-dark);
+  border-top: 4px solid var(--secondary-dark);
+}
+
+:where(.page-contact) .partner-btn:hover {
+  transform: translateY(-5px);
+  background: var(--secondary-dark);
+  color: white;
+}
+
+:where(.page-contact) .volunteer-btn {
+  color: #e74c3c;
+  border-top: 4px solid #e74c3c;
+}
+
+:where(.page-contact) .volunteer-btn:hover {
+  transform: translateY(-5px);
+  background: #e74c3c;
+  color: white;
+}
+
+:where(.page-contact) .contact-details {
+  background: white;
+  padding: 25px;
+  border-radius: var(--border-radius);
+  margin-bottom: 25px;
+  box-shadow: var(--shadow);
+}
+
+:where(.page-contact) .contact-details h3 {
+  color: var(--primary);
+  @apply mb-[20px];
+}
+
+:where(.page-contact) .detail-item {
+  @apply flex;
+  gap: 15px;
+  @apply mb-[20px];
+}
+
+:where(.page-contact) .detail-item i {
+  width: 40px;
+  height: 40px;
+  background: #eef3fc;
+  border-radius: 50%;
+  @apply flex items-center justify-center;
+  color: var(--secondary);
+  font-size: 1.1rem;
+}
+
+:where(.page-contact) .social-contact {
+  background: white;
+  padding: 25px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+}
+
+:where(.page-contact) .social-contact h3 {
+  color: var(--primary);
+  @apply mb-[20px];
+}
+
+:where(.page-contact) .social-icons {
+  @apply flex;
+  gap: 15px;
+}
+
+:where(.page-contact) .social-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  @apply flex items-center justify-center;
+  font-size: 1.3rem;
+  transition: var(--transition);
+}
+
+:where(.page-contact) .social-icon.facebook {
+  background: #1877f2;
+  color: white;
+}
+
+:where(.page-contact) .social-icon.linkedin {
+  background: #0077b5;
+  color: white;
+}
+
+:where(.page-contact) .social-icon.youtube {
+  background: #ff0000;
+  color: white;
+}
+
+:where(.page-contact) .social-icon.instagram {
+  background: linear-gradient(45deg, #f09433, #d62976);
+  color: white;
+}
+
+:where(.page-contact) .social-icon:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+
+:where(.page-contact) .map-section {
+  padding: 70px 0;
+  background: #eef3fc;
+}
+
+:where(.page-contact) .section-title {
+  @apply text-center mb-[40px];
+}
+
+:where(.page-contact) .section-title h2 {
+  font-size: 2rem;
+  color: var(--primary);
+  @apply mb-[10px];
+}
+
+:where(.page-contact) .section-title h2 i {
+  color: var(--secondary);
+  @apply mr-[10px];
+}
+
+:where(.page-contact) .section-title p {
+  color: var(--gray);
+  font-size: 1rem;
+}
+
+:where(.page-contact) .map-container {
+  @apply relative;
+  border-radius: var(--border-radius);
+  @apply overflow-hidden;
+  box-shadow: var(--shadow);
+  @apply mb-[20px];
+}
+
+:where(.page-contact) #regions-map {
+  @apply w-full;
+  height: 500px;
+  background: #e9ecef;
+}
+
+:where(.page-contact) .map-instruction {
+  @apply absolute;
+  bottom: 15px;
+  right: 15px;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  z-index: 10;
+  @apply pointer-events-none;
+}
+
+:where(.page-contact) .map-instruction i {
+  margin-right: 5px;
+}
+
+:where(.page-contact) .map-legend {
+  @apply flex justify-center;
+  gap: 25px;
+  @apply flex-wrap;
+  margin-top: 15px;
+}
+
+:where(.page-contact) .legend-item {
+  @apply flex items-center gap-[8px];
+  font-size: 0.8rem;
+}
+
+:where(.page-contact) .legend-marker {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+
+:where(.page-contact) .legend-marker.office {
+  background: var(--primary);
+  border: 2px solid var(--secondary);
+}
+
+:where(.page-contact) .legend-marker.region {
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px #ccc;
+  border-radius: 4px;
+}
+
+:where(.page-contact) .legend-marker.zone {
+  background: rgba(252, 191, 73, 0.3);
+  border: 1px solid #fcbf49;
+  border-radius: 50%;
+}
+
+:where(.page-contact) .legend-marker.connection {
+  width: 20px;
+  height: 3px;
+  background: #fcbf49;
+  border-radius: 2px;
+  margin: 9px 0;
+}
+
+:where(.page-contact) .regions-showcase {
+  padding: 70px 0;
+}
+
+:where(.page-contact) .regions-showcase h2 {
+  @apply text-center;
+  color: var(--primary);
+  @apply mb-[10px];
+}
+
+:where(.page-contact) .regions-showcase h2 i {
+  color: var(--secondary);
+  @apply mr-[10px];
+}
+
+:where(.page-contact) .regions-showcase > .site-container > p {
+  @apply text-center;
+  color: var(--gray);
+  @apply mb-[40px];
+}
+
+:where(.page-contact) .regions-grid {
+  @apply grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  @apply gap-[30px];
+}
+
+:where(.page-contact) .region-card {
+  background: white;
+  border-radius: var(--border-radius);
+  @apply p-[30px] text-center;
+  transition: var(--transition);
+  box-shadow: var(--shadow);
+  @apply cursor-pointer;
+}
+
+:where(.page-contact) .region-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+}
+
+:where(.page-contact) .region-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  @apply flex items-center justify-center;
+  margin: 0 auto 20px auto;
+}
+
+:where(.page-contact) .region-icon i {
+  font-size: 2rem;
+  color: white;
+}
+
+:where(.page-contact) .region-card h3 {
+  font-size: 1.3rem;
+  color: var(--primary);
+  @apply mb-[10px];
+}
+
+:where(.page-contact) .region-card p {
+  color: var(--gray);
+  margin-bottom: 15px;
+}
+
+:where(.page-contact) .region-stats {
+  @apply flex justify-center;
+  gap: 15px;
+  margin-bottom: 15px;
+  font-size: 0.8rem;
+}
+
+:where(.page-contact) .region-stats span {
+  @apply inline-flex items-center;
+  gap: 5px;
+  color: var(--dark);
+}
+
+:where(.page-contact) .region-link {
+  color: var(--secondary);
+  font-size: 0.85rem;
+  @apply font-semibold;
+  transition: var(--transition);
+}
+
+:where(.page-contact) .region-card:hover .region-link {
+  transform: translateX(5px);
+  @apply inline-block;
+}
+
+:where(.page-contact) .faq-section {
+  padding: 70px 0;
+  background: #eef3fc;
+}
+
+:where(.page-contact) .faq-section h2 {
+  @apply text-center;
+  color: var(--primary);
+  @apply mb-[40px];
+}
+
+:where(.page-contact) .faq-grid {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+:where(.page-contact) .faq-item {
+  background: white;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  @apply overflow-hidden;
+  box-shadow: var(--shadow);
+}
+
+:where(.page-contact) .faq-question {
+  padding: 18px 20px;
+  @apply cursor-pointer flex items-center gap-[12px] font-semibold;
+  transition: var(--transition);
+}
+
+:where(.page-contact) .faq-question:hover {
+  background: #eef3fc;
+}
+
+:where(.page-contact) .faq-question i {
+  color: var(--secondary);
+  transition: transform 0.3s;
+}
+
+:where(.page-contact) .faq-item[open] .faq-question i {
+  transform: rotate(90deg);
+}
+
+:where(.page-contact) .faq-answer {
+  padding: 0 20px;
+  max-height: 0;
+  @apply overflow-hidden;
+  transition: max-height 0.3s ease;
+}
+
+:where(.page-contact) .faq-item[open] .faq-answer {
+  padding: 0 20px 18px 20px;
+  max-height: 400px;
+}
+
+:where(.page-contact) .faq-answer ul {
+  @apply ml-[20px] mt-[10px];
+}
+
+:where(.page-contact) .faq-link {
+  @apply inline-block mt-[12px];
+  color: var(--secondary);
+  @apply no-underline font-semibold;
+}
+
+:where(.page-contact) .faq-link:hover {
+  @apply underline;
+}
+
+:where(.page-contact) .cta-contact {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, #1a3a5c 100%);
+  color: white;
+  @apply text-center;
+  padding: 60px 20px;
+}
+
+:where(.page-contact) .cta-content {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+:where(.page-contact) .cta-contact h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+:where(.page-contact) .cta-contact p {
+  font-size: 1.1rem;
+  @apply mb-[30px];
+  opacity: 0.9;
+}
+
+:where(.page-contact) .cta-buttons {
+  @apply flex gap-[20px] justify-center flex-wrap;
+}
+
+:where(.page-contact) .btn-primary {
+  background: var(--secondary);
+  color: var(--primary-dark);
+  padding: 14px 32px;
+  border-radius: 40px;
+  @apply no-underline font-bold inline-flex items-center gap-[10px];
+  transition: var(--transition);
+}
+
+:where(.page-contact) .btn-primary:hover {
+  background: var(--secondary-dark);
+  transform: scale(1.05);
+}
+
+:where(.page-contact) .btn-outline {
+  background: transparent;
+  color: white;
+  padding: 14px 32px;
+  border-radius: 40px;
+  @apply no-underline font-bold inline-flex items-center gap-[10px];
+  transition: var(--transition);
+  border: 2px solid white;
+}
+
+:where(.page-contact) .btn-outline:hover {
+  background: white;
+  color: var(--primary-dark);
+  transform: scale(1.05);
+}
+
+@media (max-width: 992px) {
+  :where(.page-contact) .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  :where(.page-contact) .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  :where(.page-contact) .action-buttons {
+    @apply flex-row;
+  }
+
+  :where(.page-contact) .page-header h1 {
+    font-size: 2rem;
+  }
+
+  :where(.page-contact) #regions-map {
+    height: 450px;
+  }
+}
+
+@media (max-width: 768px) {
+  :where(.page-contact) .page-header {
+    padding: 120px 20px 60px;
+  }
+
+  :where(.page-contact) .page-header h1 {
+    font-size: 1.6rem;
+  }
+
+  :where(.page-contact) .action-buttons {
+    @apply flex-col;
+  }
+
+  :where(.page-contact) #regions-map {
+    height: 400px;
+  }
+
+  :where(.page-contact) .map-legend {
+    @apply gap-[12px];
+  }
+
+  :where(.page-contact) .legend-item {
+    font-size: 0.7rem;
+  }
+
+  :where(.page-contact) .regions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  :where(.page-contact) .cta-contact h2 {
+    font-size: 1.4rem;
+  }
+
+  :where(.page-contact) .cta-buttons {
+    @apply flex-col items-center;
+  }
+
+  :where(.page-contact) .btn-primary,
+  :where(.page-contact) .btn-outline {
+    @apply w-full justify-center;
+  }
+}
+
+@media (max-width: 480px) {
+  :where(.page-contact) .contact-form-container {
+    @apply p-[20px];
+  }
+
+  :where(.page-contact) .detail-item {
+    @apply flex-col items-center text-center;
+  }
+
+  :where(.page-contact) .social-icons {
+    @apply justify-center;
+  }
+
+  :where(.page-contact) #regions-map {
+    height: 350px;
+  }
+
+  :where(.page-contact) .map-instruction {
+    @apply hidden;
+  }
+}
+
+:where(.page-contact) .faq-question::marker {
+  content: "";
+}
+:where(.page-contact) .faq-question::-webkit-details-marker {
+  display: none;
+}

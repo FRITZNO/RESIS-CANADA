@@ -1,0 +1,892 @@
+/* Grilles du programme et mise en page des cartes et médias de la page Activités. */
+:where(.page-activities) .page-header {
+  background:
+    linear-gradient(rgba(0, 64, 128, 0.85), rgba(0, 64, 128, 0.85)),
+    url("/image/accueil_resis.jpg") center/cover no-repeat;
+  color: white;
+  @apply text-center;
+  padding: 140px 20px 80px;
+  margin-top: var(--header-height);
+}
+
+:where(.page-activities) .header-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+:where(.page-activities) .page-header h1 {
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  @apply mb-[20px];
+}
+
+:where(.page-activities) .page-header h1 i {
+  color: var(--secondary);
+  margin-right: 15px;
+}
+
+:where(.page-activities) .page-header p {
+  font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+  opacity: 0.95;
+}
+
+:where(.page-activities) .impact-section {
+  padding: 40px 0;
+  background: var(--primary-dark);
+  color: white;
+}
+
+:where(.page-activities) .impact-grid {
+  @apply grid;
+  grid-template-columns: repeat(4, 1fr);
+  @apply gap-[30px] text-center;
+}
+
+:where(.page-activities) .impact-card {
+  @apply flex flex-col;
+}
+
+:where(.page-activities) .impact-number {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  @apply font-bold;
+  color: var(--secondary);
+}
+
+:where(.page-activities) .impact-label {
+  font-size: clamp(0.8rem, 2vw, 0.9rem);
+  opacity: 0.9;
+}
+
+:where(.page-activities) .section-title {
+  @apply text-center mb-[50px];
+}
+
+:where(.page-activities) .section-title h2 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  color: var(--primary);
+  @apply mb-[10px];
+}
+
+:where(.page-activities) .section-title h2 i {
+  color: var(--secondary);
+  @apply mr-[10px];
+}
+
+:where(.page-activities) .section-title p {
+  color: var(--gray);
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+}
+
+:where(.page-activities) .section-title.dark h2 {
+  color: white;
+}
+
+:where(.page-activities) .section-title.dark p {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+:where(.page-activities) .past-activities {
+  padding: 70px 0;
+}
+
+:where(.page-activities) .activity-image {
+  flex: 1;
+  min-width: 300px;
+}
+
+:where(.page-activities) .activity-image img {
+  @apply w-full h-full object-cover block;
+}
+
+:where(.page-activities) .news-card {
+  @apply flex;
+  gap: 2rem;
+  @apply items-center;
+  margin-bottom: 3rem;
+  @apply flex-wrap;
+}
+
+:where(.page-activities) .news-card .news-image,
+:where(.page-activities) .news-card .news-video,
+:where(.page-activities) .news-card .news-content {
+  flex: 1;
+  min-width: min(280px, 100%);
+  max-width: 100%;
+}
+
+:where(.page-activities) .news-image img {
+  @apply block max-w-full h-auto rounded-xl;
+  max-height: 250px;
+  object-fit: contain;
+}
+
+:where(.page-activities) .news-card.reverse {
+  flex-direction: row-reverse;
+}
+
+:where(.page-activities) .news-video video {
+  @apply w-auto;
+  max-width: 60%;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  @apply block;
+}
+
+@media (max-width: 768px) {
+  :where(.page-activities) .news-card {
+    flex-direction: column !important;
+  }
+
+  :where(.page-activities) .news-card .news-video,
+  :where(.page-activities) .news-card .news-content {
+    @apply w-full;
+  }
+}
+
+:where(.page-activities) .news-content {
+  flex: 1;
+  @apply p-[30px];
+}
+
+:where(.page-activities) .news-meta {
+  @apply flex gap-[20px];
+  margin-bottom: 15px;
+  @apply flex-wrap;
+}
+
+:where(.page-activities) .news-date,
+:where(.page-activities) .news-category {
+  font-size: 0.85rem;
+  color: var(--gray);
+  @apply inline-flex items-center gap-[6px];
+}
+
+:where(.page-activities) .news-category {
+  background: #eef3fc;
+  padding: 4px 12px;
+  border-radius: 20px;
+  color: var(--primary);
+}
+
+:where(.page-activities) .news-content h2 {
+  font-size: clamp(1.3rem, 3vw, 1.6rem);
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+:where(.page-activities) .news-content p {
+  color: var(--dark);
+  line-height: 1.6;
+  @apply mb-[20px];
+}
+
+:where(.page-activities) .news-content ul {
+  @apply list-none p-0 mb-[20px];
+}
+
+:where(.page-activities) .news-content li {
+  @apply mb-[10px] flex items-center gap-[12px];
+}
+
+:where(.page-activities) .news-content li i {
+  color: var(--secondary);
+  width: 22px;
+}
+
+:where(.page-activities) .webinar-details {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+:where(.page-activities) .webinar-info-block {
+  @apply flex items-start gap-[12px] mb-[12px];
+}
+
+:where(.page-activities) .webinar-info-block:last-child {
+  @apply mb-0;
+}
+
+:where(.page-activities) .webinar-info-block i {
+  width: 24px;
+  color: var(--secondary);
+  font-size: 1.1rem;
+  margin-top: 2px;
+}
+
+:where(.page-activities) .webinar-info-block strong {
+  @apply block;
+  color: var(--primary);
+  font-size: 0.85rem;
+}
+
+:where(.page-activities) .webinar-info-block span {
+  font-size: 0.85rem;
+  color: var(--dark);
+}
+
+:where(.page-activities) .webinar-audience {
+  background: #eef3fc;
+  padding: 12px 15px;
+  border-radius: 10px;
+  margin: 15px 0;
+  @apply flex items-start gap-[10px];
+}
+
+:where(.page-activities) .webinar-audience i {
+  color: var(--secondary);
+  font-size: 1.2rem;
+  margin-top: 2px;
+}
+
+:where(.page-activities) .webinar-audience span {
+  font-size: 0.85rem;
+  color: var(--dark);
+  line-height: 1.4;
+}
+
+:where(.page-activities) .activity-stats {
+  @apply flex flex-wrap gap-[20px] mb-[20px];
+  padding: 15px;
+  background: #eef3fc;
+  border-radius: 12px;
+}
+
+:where(.page-activities) .activity-stats span {
+  font-size: 0.85rem;
+  color: var(--primary);
+  @apply inline-flex items-center gap-[8px];
+}
+
+:where(.page-activities) .testimonial-mini {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 12px;
+  border-left: 3px solid var(--secondary);
+}
+
+:where(.page-activities) .testimonial-mini i {
+  color: var(--secondary);
+  @apply mr-[8px];
+}
+
+:where(.page-activities) .testimonial-mini strong {
+  @apply block mt-[8px];
+  color: var(--primary);
+}
+
+:where(.page-activities) .activity-card {
+  @apply flex gap-[40px] mb-[50px];
+  background: white;
+  border-radius: var(--border-radius);
+  @apply overflow-hidden;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+:where(.page-activities) .activity-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+:where(.page-activities) .activity-card.reverse {
+  flex-direction: row-reverse;
+}
+
+:where(.page-activities) .activity-image {
+  flex: 1;
+  min-width: 300px;
+}
+
+:where(.page-activities) .activity-image img {
+  @apply w-full h-full object-cover block;
+}
+
+:where(.page-activities) .activity-content {
+  flex: 1;
+  @apply p-[30px];
+}
+
+:where(.page-activities) .activity-meta {
+  @apply flex gap-[20px];
+  margin-bottom: 15px;
+  @apply flex-wrap;
+}
+
+:where(.page-activities) .activity-date,
+:where(.page-activities) .activity-location {
+  font-size: 0.85rem;
+  color: var(--gray);
+  @apply inline-flex items-center gap-[6px];
+}
+
+:where(.page-activities) .activity-content h3 {
+  font-size: clamp(1.3rem, 3vw, 1.6rem);
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+:where(.page-activities) .upcoming-activities {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, #1a3a5c 100%);
+  color: white;
+  padding: 70px 0;
+}
+
+:where(.page-activities) .calendar-grid {
+  @apply grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  @apply gap-[30px];
+}
+
+:where(.page-activities) .calendar-month {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--border-radius);
+  @apply p-[20px];
+  backdrop-filter: blur(3px);
+}
+
+:where(.page-activities) .calendar-month h3 {
+  font-size: 1.3rem;
+  @apply mb-[20px];
+  color: var(--secondary);
+  @apply text-center;
+}
+
+:where(.page-activities) .calendar-item {
+  @apply flex;
+  gap: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 15px;
+  transition: var(--transition);
+}
+
+:where(.page-activities) .calendar-item:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+:where(.page-activities) .calendar-date {
+  min-width: 60px;
+  @apply text-center;
+  background: var(--secondary);
+  color: var(--primary-dark);
+  @apply p-[10px];
+  border-radius: 12px;
+  height: fit-content;
+}
+
+:where(.page-activities) .calendar-date .day {
+  font-size: 1.5rem;
+  @apply font-bold block;
+}
+
+:where(.page-activities) .calendar-date .month {
+  font-size: 0.7rem;
+}
+
+:where(.page-activities) .calendar-info h4 {
+  font-size: 1rem;
+  margin-bottom: 5px;
+}
+
+:where(.page-activities) .calendar-details {
+  @apply flex flex-wrap gap-[10px];
+  margin: 10px 0;
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+:where(.page-activities) .contact-info {
+  @apply mt-[10px] p-[8px];
+  background: rgba(252, 191, 73, 0.15);
+  border-radius: 8px;
+  font-size: 0.75rem;
+  @apply inline-flex items-center gap-[8px];
+}
+
+:where(.page-activities) .webinars-section {
+  @apply mt-[50px] text-center;
+}
+
+:where(.page-activities) .webinars-section h3 {
+  font-size: clamp(1.3rem, 4vw, 1.5rem);
+  @apply mb-[30px];
+  color: var(--secondary);
+}
+
+:where(.page-activities) .webinar-grid {
+  @apply flex flex-wrap justify-center gap-[20px];
+}
+
+:where(.page-activities) .webinar-item {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 15px;
+  min-width: 200px;
+  @apply text-center;
+  transition: var(--transition);
+}
+
+:where(.page-activities) .webinar-item:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+:where(.page-activities) .webinar-date {
+  background: var(--secondary);
+  color: var(--primary-dark);
+  padding: 5px 10px;
+  border-radius: 20px;
+  @apply inline-block;
+  font-size: 0.8rem;
+  @apply font-bold mb-[10px];
+}
+
+:where(.page-activities) .webinar-info h4 {
+  font-size: 1rem;
+  margin-bottom: 5px;
+}
+
+:where(.page-activities) .webinar-info p {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+:where(.page-activities) .webinar-contact {
+  @apply mt-[20px] text-center p-[12px];
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 30px;
+  font-size: 0.85rem;
+}
+
+:where(.page-activities) .webinar-contact i {
+  @apply mr-[8px];
+  color: var(--secondary);
+}
+
+:where(.page-activities) .programs-section {
+  padding: 70px 0;
+  background: #eef3fc;
+}
+
+:where(.page-activities) .programs-grid {
+  @apply grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  @apply gap-[30px];
+}
+
+:where(.page-activities) .program-card {
+  background: white;
+  border-radius: var(--border-radius);
+  @apply p-[30px] text-center;
+  transition: var(--transition);
+  box-shadow: var(--shadow);
+}
+
+:where(.page-activities) .program-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+:where(.page-activities) .program-icon {
+  width: 70px;
+  height: 70px;
+  background: #eef3fc;
+  border-radius: 50%;
+  @apply flex items-center justify-center;
+  margin: 0 auto 20px auto;
+}
+
+:where(.page-activities) .program-icon i {
+  font-size: 2rem;
+  color: var(--secondary);
+}
+
+:where(.page-activities) .program-card h3 {
+  font-size: 1.3rem;
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+:where(.page-activities) .program-timeline {
+  margin: 15px 0;
+}
+
+:where(.page-activities) .timeline-badge {
+  background: var(--secondary);
+  color: var(--primary-dark);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  @apply font-semibold;
+}
+
+:where(.page-activities) .program-expectations {
+  @apply text-left;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+:where(.page-activities) .program-expectations strong {
+  @apply block mb-[10px];
+  color: var(--primary);
+}
+
+:where(.page-activities) .program-expectations ul {
+  @apply ml-[20px];
+}
+
+:where(.page-activities) .program-expectations li {
+  margin: 5px 0;
+  font-size: 0.85rem;
+}
+
+:where(.page-activities) .cta-activities {
+  background: linear-gradient(135deg, #004080 0%, #0060a8 100%);
+  color: white;
+  @apply text-center;
+  padding: 60px 20px;
+}
+
+:where(.page-activities) .cta-content {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+:where(.page-activities) .cta-activities h2 {
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  margin-bottom: 15px;
+}
+
+:where(.page-activities) .cta-activities p {
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  @apply mb-[20px];
+}
+
+:where(.page-activities) .cta-buttons {
+  @apply flex gap-[20px] justify-center flex-wrap mt-[30px];
+}
+
+:where(.page-activities) .btn-primary {
+  background: var(--secondary);
+  color: var(--primary-dark);
+  padding: 12px 28px;
+  border-radius: 40px;
+  @apply no-underline font-bold inline-flex items-center gap-[10px];
+  transition: var(--transition);
+}
+
+:where(.page-activities) .btn-primary:hover {
+  background: var(--secondary-dark);
+  transform: scale(1.03);
+}
+
+:where(.page-activities) .btn-outline {
+  background: transparent;
+  color: white;
+  padding: 12px 28px;
+  border-radius: 40px;
+  @apply no-underline font-bold inline-flex items-center gap-[10px];
+  transition: var(--transition);
+  border: 2px solid white;
+}
+
+:where(.page-activities) .btn-outline:hover {
+  background: white;
+  color: var(--primary-dark);
+  transform: scale(1.03);
+}
+
+@media (max-width: 1024px) {
+  :where(.page-activities) .site-container {
+    padding: 0 30px;
+  }
+
+  :where(.page-activities) .news-card,
+  :where(.page-activities) .news-card.reverse {
+    @apply flex-col;
+  }
+
+  :where(.page-activities) .news-image {
+    min-width: auto;
+    max-height: 250px;
+  }
+
+  :where(.page-activities) .activity-card,
+  :where(.page-activities) .activity-card.reverse {
+    @apply flex-col;
+  }
+
+  :where(.page-activities) .activity-image {
+    min-width: auto;
+    max-height: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  :where(.page-activities) .page-header {
+    padding: 100px 20px 50px;
+  }
+
+  :where(.page-activities) .page-header h1 {
+    font-size: 1.8rem;
+  }
+
+  :where(.page-activities) .impact-grid {
+    grid-template-columns: repeat(2, 1fr);
+    @apply gap-[20px];
+  }
+
+  :where(.page-activities) .news-content {
+    @apply p-[20px];
+  }
+
+  :where(.page-activities) .news-content h2 {
+    font-size: 1.3rem;
+  }
+
+  :where(.page-activities) .activity-content {
+    @apply p-[20px];
+  }
+
+  :where(.page-activities) .activity-content h3 {
+    font-size: 1.3rem;
+  }
+
+  :where(.page-activities) .activity-stats {
+    @apply flex-col gap-[8px];
+  }
+
+  :where(.page-activities) .calendar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  :where(.page-activities) .calendar-item {
+    @apply flex-col text-center;
+  }
+
+  :where(.page-activities) .calendar-date {
+    align-self: center;
+  }
+
+  :where(.page-activities) .contact-info {
+    @apply justify-center;
+  }
+
+  :where(.page-activities) .programs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  :where(.page-activities) .cta-buttons {
+    @apply flex-col items-center;
+  }
+
+  :where(.page-activities) .btn-primary,
+  :where(.page-activities) .btn-outline {
+    @apply w-full justify-center;
+    padding: 10px 20px;
+  }
+
+  :where(.page-activities) .webinar-info-block {
+    @apply flex-col;
+    gap: 5px;
+  }
+
+  :where(.page-activities) .webinar-audience {
+    @apply flex-col text-center;
+  }
+
+  :where(.page-activities) .webinar-audience i {
+    margin: 0 auto 5px auto;
+  }
+}
+
+@media (max-width: 576px) {
+  :where(.page-activities) .site-container {
+    padding: 0 16px;
+  }
+
+  :where(.page-activities) .past-activities {
+    padding: 50px 0;
+  }
+
+  :where(.page-activities) .upcoming-activities {
+    padding: 50px 0;
+  }
+
+  :where(.page-activities) .programs-section {
+    padding: 50px 0;
+  }
+
+  :where(.page-activities) .section-title {
+    @apply mb-[30px];
+  }
+
+  :where(.page-activities) .impact-number {
+    font-size: 2rem;
+  }
+
+  :where(.page-activities) .news-content ul li {
+    font-size: 0.85rem;
+  }
+
+  :where(.page-activities) .activity-stats span {
+    font-size: 0.75rem;
+  }
+
+  :where(.page-activities) .testimonial-mini {
+    font-size: 0.85rem;
+  }
+
+  :where(.page-activities) .calendar-month {
+    padding: 15px;
+  }
+
+  :where(.page-activities) .calendar-date {
+    min-width: 50px;
+  }
+
+  :where(.page-activities) .calendar-date .day {
+    font-size: 1.2rem;
+  }
+
+  :where(.page-activities) .webinar-grid {
+    @apply flex-col items-center;
+  }
+
+  :where(.page-activities) .webinar-item {
+    @apply w-full;
+    max-width: 280px;
+  }
+
+  :where(.page-activities) .program-card {
+    @apply p-[20px];
+  }
+
+  :where(.page-activities) .program-card h3 {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 380px) {
+  :where(.page-activities) .page-header {
+    padding: 80px 15px 40px;
+  }
+
+  :where(.page-activities) .page-header h1 {
+    font-size: 1.4rem;
+  }
+
+  :where(.page-activities) .page-header p {
+    font-size: 0.85rem;
+  }
+
+  :where(.page-activities) .impact-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  :where(.page-activities) .news-content h2 {
+    font-size: 1.1rem;
+  }
+
+  :where(.page-activities) .activity-content h3 {
+    font-size: 1.1rem;
+  }
+
+  :where(.page-activities) .calendar-date {
+    min-width: 45px;
+    padding: 5px 8px;
+  }
+
+  :where(.page-activities) .calendar-date .day {
+    font-size: 1rem;
+  }
+
+  :where(.page-activities) .program-expectations ul {
+    margin-left: 15px;
+  }
+
+  :where(.page-activities) .program-expectations li {
+    font-size: 0.75rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  :where(.page-activities) .site-container {
+    max-width: 1400px;
+  }
+
+  :where(.page-activities) .page-header {
+    padding: 160px 20px 100px;
+  }
+
+  :where(.page-activities) .page-header h1 {
+    font-size: 3rem;
+  }
+
+  :where(.page-activities) .page-header p {
+    font-size: 1.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.page-activities) * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (hover: none) {
+  :where(.page-activities) .news-card:hover {
+    transform: none;
+  }
+
+  :where(.page-activities) .activity-card:hover {
+    transform: none;
+  }
+
+  :where(.page-activities) .program-card:hover {
+    transform: none;
+  }
+
+  :where(.page-activities) .btn-primary:hover,
+  :where(.page-activities) .btn-outline:hover {
+    transform: none;
+  }
+
+  :where(.page-activities) .webinar-item:hover {
+    transform: none;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+:where(.page-activities) .news-card,
+:where(.page-activities) .activity-card,
+:where(.page-activities) .calendar-month,
+:where(.page-activities) .program-card {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+:where(.page-activities) .news-card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+:where(.page-activities) .news-card:nth-child(3) {
+  animation-delay: 0.2s;
+}

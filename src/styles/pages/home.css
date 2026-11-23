@@ -1,0 +1,1105 @@
+/* Ces règles accompagnent le JSX de l’accueil. Le préfixe limite leur portée à cette page. */
+:where(.page-home) .section-title {
+  @apply text-center mb-[50px];
+}
+
+:where(.page-home) .section-title h2 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  color: var(--primary);
+  @apply mb-[10px];
+}
+
+:where(.page-home) .section-title h2 i {
+  color: var(--secondary);
+  @apply mr-[10px];
+}
+
+:where(.page-home) .hero-slider {
+  @apply relative w-full overflow-hidden;
+  margin-top: var(--header-height);
+}
+
+:where(.page-home) .slider-container {
+  @apply relative w-full;
+  height: 100vh;
+  min-height: 550px;
+  @apply overflow-hidden;
+}
+
+:where(.page-home) .slide-content-fixed {
+  @apply absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  @apply text-center;
+  color: white;
+  z-index: 15;
+  width: 85%;
+  max-width: 800px;
+  background: rgba(0, 0, 0, 0.55);
+  padding: clamp(25px, 5vw, 40px);
+  border-radius: var(--border-radius);
+  backdrop-filter: blur(4px);
+}
+
+:where(.page-home) .slide-content-fixed h1 {
+  font-size: clamp(1.3rem, 4vw, 2.2rem);
+  margin-bottom: 15px;
+}
+
+:where(.page-home) .slide-content-fixed p {
+  font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+  margin-bottom: 25px;
+}
+
+:where(.page-home) .slider-images {
+  @apply relative w-full h-full;
+}
+
+:where(.page-home) .slider-image {
+  @apply absolute;
+  top: 0;
+  left: 0;
+  @apply w-full h-full object-cover;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+  visibility: hidden;
+}
+
+:where(.page-home) .slider-image.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+:where(.page-home) .image-info {
+  @apply absolute;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  z-index: 15;
+  backdrop-filter: blur(3px);
+  @apply flex items-center gap-[8px] whitespace-nowrap;
+}
+
+:where(.page-home) .slider-btn {
+  @apply absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.3);
+  border: none;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  @apply cursor-pointer;
+  z-index: 20;
+  transition: var(--transition);
+  color: white;
+  font-size: 1.3rem;
+  backdrop-filter: blur(3px);
+}
+
+:where(.page-home) .slider-btn:hover {
+  background: var(--secondary);
+  color: var(--primary-dark);
+}
+
+:where(.page-home) .prev {
+  left: 20px;
+}
+
+:where(.page-home) .next {
+  right: 20px;
+}
+
+:where(.page-home) .slider-dots {
+  @apply absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  @apply flex items-center gap-[12px];
+  z-index: 20;
+}
+
+:where(.page-home) .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.5);
+  @apply cursor-pointer;
+  transition: var(--transition);
+}
+
+:where(.page-home) .dot.active {
+  background: var(--secondary);
+  width: 30px;
+  border-radius: 10px;
+}
+
+:where(.page-home) .hero-buttons,
+:where(.page-home) .cta-buttons {
+  @apply flex;
+  gap: 15px;
+  @apply justify-center flex-wrap;
+}
+
+:where(.page-home) .btn {
+  padding: clamp(10px, 2vw, 14px) clamp(20px, 4vw, 32px);
+  border-radius: 40px;
+  @apply no-underline font-bold inline-flex items-center gap-[10px];
+  transition: var(--transition);
+  font-size: clamp(0.85rem, 2vw, 1rem);
+}
+
+:where(.page-home) .btn-primary {
+  background: var(--secondary);
+  color: var(--primary-dark);
+}
+
+:where(.page-home) .btn-primary:hover {
+  background: var(--secondary-dark);
+  transform: scale(1.03);
+}
+
+:where(.page-home) .btn-secondary {
+  background: var(--primary);
+  color: white;
+}
+
+:where(.page-home) .btn-secondary:hover {
+  background: #0059b3;
+  transform: scale(1.03);
+}
+
+:where(.page-home) .btn-outline {
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+}
+
+:where(.page-home) .btn-outline:hover {
+  background: white;
+  color: var(--primary-dark);
+}
+
+:where(.page-home) .stats-section {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, #1a3a5c 100%);
+  color: white;
+  padding: 50px 0;
+}
+
+:where(.page-home) .stats-grid {
+  @apply grid;
+  grid-template-columns: repeat(4, 1fr);
+  @apply gap-[30px] text-center;
+}
+
+:where(.page-home) .stat-item {
+  @apply flex flex-col items-center text-center;
+}
+
+:where(.page-home) .stat-number {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  @apply font-bold;
+  color: var(--secondary);
+}
+
+:where(.page-home) .stat-label {
+  font-size: clamp(0.8rem, 2vw, 0.9rem);
+  opacity: 0.9;
+}
+
+:where(.page-home) .about-section {
+  padding: 70px 0;
+  background: var(--light);
+}
+
+:where(.page-home) .about-header {
+  @apply text-center mb-[50px];
+}
+
+:where(.page-home) .about-header h2 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  color: var(--primary);
+}
+
+:where(.page-home) .about-header h2 i {
+  color: var(--secondary);
+  @apply mr-[10px];
+}
+
+:where(.page-home) .about-divider {
+  width: 80px;
+  height: 4px;
+  background: var(--secondary);
+  margin: 15px auto 0;
+  border-radius: 2px;
+}
+
+:where(.page-home) .about-content {
+  @apply grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  @apply gap-[30px];
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+:where(.page-home) .about-paragraph {
+  background: white;
+  padding: 25px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+:where(.page-home) .about-paragraph:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+:where(.page-home) .about-icon {
+  font-size: 2rem;
+  color: var(--secondary);
+  margin-bottom: 15px;
+}
+
+:where(.page-home) .about-paragraph p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--dark);
+}
+
+:where(.page-home) .mission-section,
+:where(.page-home) .vision-section,
+:where(.page-home) .values-section {
+  padding: 70px 0;
+}
+
+:where(.page-home) .mission-section:nth-child(even),
+:where(.page-home) .vision-section:nth-child(odd),
+:where(.page-home) .values-section:nth-child(even) {
+  background: var(--light);
+}
+
+:where(.page-home) .mission-content,
+:where(.page-home) .vision-content,
+:where(.page-home) .values-content {
+  @apply flex gap-[50px] items-center flex-wrap;
+}
+
+:where(.page-home) .mission-text,
+:where(.page-home) .vision-text,
+:where(.page-home) .values-text {
+  flex: 1;
+  min-width: 280px;
+}
+
+:where(.page-home) .mission-image,
+:where(.page-home) .vision-image,
+:where(.page-home) .values-image {
+  flex: 1;
+  min-width: 280px;
+}
+
+:where(.page-home) .mission-text h2,
+:where(.page-home) .vision-text h2,
+:where(.page-home) .values-text h2 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  color: var(--primary);
+  @apply mb-[20px];
+}
+
+:where(.page-home) .mission-text h2 i,
+:where(.page-home) .vision-text h2 i,
+:where(.page-home) .values-text h2 i {
+  color: var(--secondary);
+  @apply mr-[10px];
+}
+
+:where(.page-home) .mission-text p,
+:where(.page-home) .vision-text p,
+:where(.page-home) .values-text p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--dark);
+  margin-bottom: 25px;
+}
+
+:where(.page-home) .mission-image img,
+:where(.page-home) .vision-image img,
+:where(.page-home) .values-image img {
+  @apply w-full h-auto;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+:where(.page-home) .mission-image img:hover,
+:where(.page-home) .vision-image img:hover,
+:where(.page-home) .values-image img:hover {
+  transform: scale(1.02);
+}
+
+:where(.page-home) .mission-values {
+  @apply flex flex-wrap gap-[12px] mt-[20px];
+}
+
+:where(.page-home) .value-tag {
+  background: #eef3fc;
+  padding: 8px 16px;
+  border-radius: 30px;
+  @apply inline-flex items-center gap-[8px];
+  font-size: 0.85rem;
+  color: var(--primary);
+  transition: var(--transition);
+}
+
+:where(.page-home) .value-tag:hover {
+  background: var(--secondary);
+  transform: translateY(-2px);
+}
+
+:where(.page-home) .vision-quote {
+  background: #eef3fc;
+  padding: 15px 20px;
+  border-radius: 12px;
+  @apply flex items-center gap-[12px];
+  border-left: 3px solid var(--secondary);
+  @apply mt-[20px];
+}
+
+:where(.page-home) .vision-quote i {
+  font-size: 1.2rem;
+  color: var(--secondary);
+}
+
+:where(.page-home) .values-grid {
+  @apply grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  @apply gap-[20px] mt-[20px];
+}
+
+:where(.page-home) .value-item {
+  @apply flex;
+  gap: 15px;
+  @apply items-start;
+  padding: 15px;
+  background: white;
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+  box-shadow: var(--shadow);
+}
+
+:where(.page-home) .value-item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+:where(.page-home) .value-icon {
+  width: 50px;
+  height: 50px;
+  background: #eef3fc;
+  border-radius: 50%;
+  @apply flex items-center justify-center;
+  flex-shrink: 0;
+}
+
+:where(.page-home) .value-icon i {
+  font-size: 1.3rem;
+  color: var(--secondary);
+}
+
+:where(.page-home) .value-info h3 {
+  font-size: 1rem;
+  color: var(--primary);
+  margin-bottom: 5px;
+}
+
+:where(.page-home) .value-info p {
+  font-size: 0.85rem;
+  color: var(--gray);
+  @apply m-0;
+  line-height: 1.4;
+}
+
+:where(.page-home) .key-services {
+  background: #eef3fc;
+  padding: 70px 0;
+}
+
+:where(.page-home) .services-grid {
+  @apply grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  @apply gap-[30px];
+}
+
+:where(.page-home) .service-card {
+  background: white;
+  @apply p-[30px];
+  border-radius: var(--border-radius);
+  @apply text-center;
+  transition: var(--transition);
+  box-shadow: var(--shadow);
+}
+
+:where(.page-home) .service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+:where(.page-home) .service-card i {
+  font-size: 2.5rem;
+  color: var(--secondary);
+  margin-bottom: 15px;
+}
+
+:where(.page-home) .service-card h3 {
+  font-size: 1.3rem;
+  color: var(--primary);
+  @apply mb-[10px];
+}
+
+:where(.page-home) .service-card p {
+  color: var(--gray);
+  margin-bottom: 15px;
+}
+
+:where(.page-home) .service-link {
+  color: var(--secondary);
+  @apply no-underline font-semibold;
+  transition: var(--transition);
+}
+
+:where(.page-home) .service-link:hover {
+  color: var(--secondary-dark);
+}
+
+:where(.page-home) .intro-paragraph {
+  max-width: 900px;
+  margin: 0 auto 50px auto;
+  @apply text-center;
+}
+
+:where(.page-home) .intro-badge {
+  @apply inline-block;
+  background: var(--secondary);
+  color: var(--primary-dark);
+  padding: 5px 15px;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  @apply font-semibold;
+  margin-bottom: 15px;
+}
+
+:where(.page-home) .intro-paragraph h2 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  color: var(--primary);
+  @apply mb-[20px] relative inline-block;
+}
+
+:where(.page-home) .intro-paragraph h2:after {
+  content: "";
+  @apply absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: var(--secondary);
+  border-radius: 2px;
+}
+
+:where(.page-home) .intro-quote {
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--secondary-dark);
+  margin-bottom: 25px;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  quotes: "«" "»";
+}
+
+:where(.page-home) .intro-paragraph p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--dark);
+  @apply mb-[20px];
+}
+
+:where(.page-home) .intro-paragraph p:last-child {
+  @apply mb-0;
+}
+
+:where(.page-home) .intro-paragraph strong {
+  color: var(--primary);
+}
+
+:where(.page-home) .intro-stats {
+  @apply flex justify-center gap-[40px] mb-[30px] flex-wrap;
+}
+
+:where(.page-home) .intro-stat {
+  @apply text-center;
+  background: #eef3fc;
+  padding: 20px 30px;
+  border-radius: 16px;
+  min-width: 180px;
+}
+
+:where(.page-home) .intro-stat .stat-number {
+  font-size: 2rem;
+  @apply font-bold;
+  color: var(--secondary-dark);
+  @apply block;
+}
+
+:where(.page-home) .intro-stat .stat-label {
+  font-size: 0.85rem;
+  color: var(--gray);
+}
+
+@media (max-width: 768px) {
+  :where(.page-home) .intro-paragraph {
+    @apply mb-[40px];
+  }
+
+  :where(.page-home) .intro-quote {
+    font-size: 1rem;
+  }
+
+  :where(.page-home) .intro-stats {
+    gap: 15px;
+  }
+
+  :where(.page-home) .intro-stat {
+    padding: 15px 20px;
+    min-width: 140px;
+  }
+
+  :where(.page-home) .intro-stat .stat-number {
+    font-size: 1.5rem;
+  }
+}
+
+:where(.page-home) .problem-solution-section {
+  padding: 70px 0;
+  background: linear-gradient(135deg, #f7f9fb 0%, #eef3fc 100%);
+}
+
+:where(.page-home) .problem-solution-grid {
+  @apply grid;
+  grid-template-columns: 1fr 1fr;
+  @apply gap-[40px] mb-[40px];
+}
+
+:where(.page-home) .problem-col,
+:where(.page-home) .solution-col {
+  background: white;
+  border-radius: var(--border-radius);
+  @apply overflow-hidden;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+:where(.page-home) .problem-col:hover,
+:where(.page-home) .solution-col:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+:where(.page-home) .col-header {
+  padding: 25px 30px;
+  @apply text-center;
+  color: white;
+}
+
+:where(.page-home) .problem-col .col-header {
+  background: linear-gradient(135deg, #c0392b, #e74c3c);
+}
+
+:where(.page-home) .solution-col .col-header {
+  background: linear-gradient(135deg, #004080, #0060a8);
+}
+
+:where(.page-home) .col-header i {
+  font-size: 2.5rem;
+  @apply mb-[10px];
+}
+
+:where(.page-home) .col-header h3 {
+  font-size: 1.3rem;
+  @apply m-0;
+}
+
+:where(.page-home) .problem-list {
+  @apply list-none;
+  padding: 25px 30px;
+  @apply m-0;
+}
+
+:where(.page-home) .problem-list li {
+  padding: 12px 0;
+  font-size: 1rem;
+  color: var(--dark);
+  @apply flex items-center gap-[12px];
+  border-bottom: 1px solid #eee;
+}
+
+:where(.page-home) .problem-list li:last-child {
+  border-bottom: none;
+}
+
+:where(.page-home) .problem-list li i {
+  width: 30px;
+  color: #e74c3c;
+  font-size: 1.1rem;
+}
+
+:where(.page-home) .solution-highlight {
+  @apply p-[30px] text-center;
+  background: #f8f9fa;
+  border-bottom: 1px solid #eee;
+}
+
+:where(.page-home) .solution-highlight p {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  @apply m-0;
+  color: var(--dark);
+}
+
+:where(.page-home) .solution-highlight strong {
+  color: var(--primary);
+  font-size: 1.3rem;
+  @apply block mt-[8px];
+}
+
+:where(.page-home) .col-footer {
+  padding: 15px 30px;
+  background: #f8f9fa;
+  @apply text-center;
+  border-top: 1px solid #eee;
+  font-style: italic;
+  color: var(--gray);
+}
+
+:where(.page-home) .breakthrough-box {
+  @apply grid;
+  grid-template-columns: 1fr 1fr;
+  @apply gap-0;
+  background: white;
+  border-radius: var(--border-radius);
+  @apply overflow-hidden;
+  box-shadow: var(--shadow);
+  @apply mb-[30px];
+  border: 1px solid #e0e0e0;
+}
+
+:where(.page-home) .breakthrough-left,
+:where(.page-home) .breakthrough-right {
+  @apply p-[30px];
+}
+
+:where(.page-home) .breakthrough-left {
+  background: #fff5f5;
+  border-right: 1px solid #e0e0e0;
+}
+
+:where(.page-home) .breakthrough-right {
+  background: #eef3fc;
+}
+
+:where(.page-home) .breakthrough-icon {
+  @apply text-center;
+  margin-bottom: 15px;
+}
+
+:where(.page-home) .breakthrough-icon i {
+  font-size: 3rem;
+}
+
+:where(.page-home) .breakthrough-left .breakthrough-icon i {
+  color: #e74c3c;
+}
+
+:where(.page-home) .breakthrough-right .breakthrough-icon i {
+  color: #27ae60;
+}
+
+:where(.page-home) .breakthrough-left h4,
+:where(.page-home) .breakthrough-right h4 {
+  font-size: 1.2rem;
+  @apply text-center mb-[20px];
+}
+
+:where(.page-home) .breakthrough-left h4 {
+  color: #c0392b;
+}
+
+:where(.page-home) .breakthrough-right h4 {
+  color: var(--primary);
+}
+
+:where(.page-home) .breakthrough-left ul,
+:where(.page-home) .breakthrough-right ul {
+  @apply list-none p-0;
+}
+
+:where(.page-home) .breakthrough-left li,
+:where(.page-home) .breakthrough-right li {
+  padding: 10px 0;
+  @apply flex items-center gap-[12px];
+  font-size: 0.95rem;
+}
+
+:where(.page-home) .breakthrough-left li i {
+  width: 28px;
+  color: #e74c3c;
+}
+
+:where(.page-home) .breakthrough-right li i {
+  width: 28px;
+  color: #27ae60;
+}
+
+:where(.page-home) .breakthrough-right strong {
+  color: var(--primary);
+}
+
+:where(.page-home) .conclusion-box {
+  @apply text-center;
+  padding: 25px;
+  background: linear-gradient(135deg, var(--primary-dark) 0%, #1a3a5c 100%);
+  border-radius: var(--border-radius);
+  color: white;
+}
+
+:where(.page-home) .conclusion-box p {
+  @apply m-0;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+:where(.page-home) .conclusion-box strong {
+  color: var(--secondary);
+}
+
+@media (max-width: 992px) {
+  :where(.page-home) .problem-solution-grid {
+    grid-template-columns: 1fr;
+    @apply gap-[30px];
+  }
+
+  :where(.page-home) .breakthrough-box {
+    grid-template-columns: 1fr;
+  }
+
+  :where(.page-home) .breakthrough-left {
+    border-right: none;
+    border-bottom: 1px solid #e0e0e0;
+  }
+}
+
+@media (max-width: 768px) {
+  :where(.page-home) .problem-solution-section {
+    padding: 50px 0;
+  }
+
+  :where(.page-home) .col-header {
+    @apply p-[20px];
+  }
+
+  :where(.page-home) .col-header i {
+    font-size: 2rem;
+  }
+
+  :where(.page-home) .col-header h3 {
+    font-size: 1.1rem;
+  }
+
+  :where(.page-home) .problem-list {
+    @apply p-[20px];
+  }
+
+  :where(.page-home) .solution-highlight {
+    @apply p-[20px];
+  }
+
+  :where(.page-home) .solution-highlight p {
+    font-size: 1rem;
+  }
+
+  :where(.page-home) .solution-highlight strong {
+    font-size: 1.1rem;
+  }
+
+  :where(.page-home) .breakthrough-left,
+  :where(.page-home) .breakthrough-right {
+    @apply p-[20px];
+  }
+
+  :where(.page-home) .conclusion-box p {
+    font-size: 0.95rem;
+  }
+}
+
+:where(.page-home) .cta-section {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, #1a3a5c 100%);
+  color: white;
+  padding: 60px 20px;
+  @apply text-center;
+}
+
+:where(.page-home) .cta-content h2 {
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+  margin-bottom: 15px;
+}
+
+@media (max-width: 1024px) {
+  :where(.page-home) .site-container {
+    padding: 0 30px;
+  }
+
+  :where(.page-home) .stats-grid {
+    @apply gap-[20px];
+  }
+
+  :where(.page-home) .mission-content,
+  :where(.page-home) .vision-content,
+  :where(.page-home) .values-content {
+    gap: 35px;
+  }
+}
+
+@media (max-width: 768px) {
+  :where(.page-home) .hero-slider {
+    @apply mt-[70px];
+  }
+
+  :where(.page-home) .slider-container {
+    height: 500px;
+  }
+
+  :where(.page-home) .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+  }
+
+  :where(.page-home) .mission-content,
+  :where(.page-home) .vision-content,
+  :where(.page-home) .values-content {
+    @apply flex-col;
+  }
+
+  :where(.page-home) .mission-image,
+  :where(.page-home) .vision-image,
+  :where(.page-home) .values-image {
+    order: -1;
+    @apply mb-[20px];
+  }
+
+  :where(.page-home) .values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  :where(.page-home) .services-grid,
+  :where(.page-home) .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  :where(.page-home) .about-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  :where(.page-home) .site-container {
+    padding: 0 16px;
+  }
+
+  :where(.page-home) .slider-container {
+    height: 450px;
+  }
+
+  :where(.page-home) .slide-content-fixed {
+    width: 92%;
+    @apply p-[20px];
+  }
+
+  :where(.page-home) .slide-content-fixed h1 {
+    font-size: 1.2rem;
+  }
+
+  :where(.page-home) .slide-content-fixed p {
+    font-size: 0.85rem;
+  }
+
+  :where(.page-home) .slider-btn {
+    top: auto;
+    bottom: 18px;
+    transform: none;
+    width: 35px;
+    height: 35px;
+    font-size: 1rem;
+  }
+
+  :where(.page-home) .prev {
+    left: 10px;
+  }
+
+  :where(.page-home) .next {
+    right: 10px;
+  }
+
+  :where(.page-home) .image-info {
+    bottom: 70px;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    font-size: 0.7rem;
+    padding: 5px 12px;
+    white-space: normal;
+  }
+
+  :where(.page-home) .hero-buttons,
+  :where(.page-home) .cta-buttons {
+    @apply flex-col items-center;
+  }
+
+  :where(.page-home) .btn {
+    @apply w-full justify-center;
+  }
+
+  :where(.page-home) .stats-grid {
+    grid-template-columns: 1fr;
+    @apply gap-[20px];
+  }
+
+  :where(.page-home) .mission-section,
+  :where(.page-home) .vision-section,
+  :where(.page-home) .values-section,
+  :where(.page-home) .about-section,
+  :where(.page-home) .key-services,
+  :where(.page-home) .testimonials-section {
+    padding: 50px 0;
+  }
+
+  :where(.page-home) .section-title {
+    @apply mb-[30px];
+  }
+
+  :where(.page-home) .value-item {
+    @apply flex-col text-center;
+  }
+
+  :where(.page-home) .value-icon {
+    margin: 0 auto;
+  }
+
+  :where(.page-home) .vision-quote {
+    @apply flex-col text-center;
+  }
+
+  :where(.page-home) .testimonial-card {
+    @apply p-[20px];
+  }
+}
+
+@media (max-width: 380px) {
+  :where(.page-home) .slider-container {
+    height: 400px;
+  }
+
+  :where(.page-home) .slide-content-fixed {
+    padding: 15px;
+  }
+
+  :where(.page-home) .slide-content-fixed h1 {
+    font-size: 1rem;
+  }
+
+  :where(.page-home) .slide-content-fixed p {
+    font-size: 0.75rem;
+    margin-bottom: 15px;
+  }
+
+  :where(.page-home) .image-info {
+    @apply hidden;
+  }
+
+  :where(.page-home) .slider-dots {
+    bottom: 15px;
+    @apply gap-[8px];
+  }
+
+  :where(.page-home) .dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  :where(.page-home) .dot.active {
+    width: 20px;
+  }
+
+  :where(.page-home) .service-card {
+    @apply p-[20px];
+  }
+
+  :where(.page-home) .service-card i {
+    font-size: 2rem;
+  }
+
+  :where(.page-home) .service-card h3 {
+    font-size: 1.1rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  :where(.page-home) .site-container {
+    max-width: 1400px;
+  }
+
+  :where(.page-home) .slider-container {
+    height: 80vh;
+  }
+
+  :where(.page-home) .slide-content-fixed {
+    max-width: 900px;
+  }
+
+  :where(.page-home) .slide-content-fixed h1 {
+    font-size: 2.5rem;
+  }
+
+  :where(.page-home) .slide-content-fixed p {
+    font-size: 1.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.page-home) * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (hover: none) {
+  :where(.page-home) .btn:hover,
+  :where(.page-home) .service-card:hover,
+  :where(.page-home) .testimonial-card:hover,
+  :where(.page-home) .value-item:hover {
+    transform: none;
+  }
+
+  :where(.page-home) .slider-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    color: white;
+  }
+}
