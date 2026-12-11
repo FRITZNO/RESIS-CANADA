@@ -58,7 +58,7 @@ export function SiteHeader() {
         <button
           ref={toggle}
           type="button"
-          className="cursor-pointer border-0 bg-transparent text-[1.8rem] text-resis-navy min-[769px]:hidden"
+          className="cursor-pointer border-0 bg-transparent text-[1.8rem] text-resis-navy lg:hidden"
           aria-controls="navigation"
           aria-expanded={open}
           aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
@@ -68,7 +68,7 @@ export function SiteHeader() {
         </button>
         <ul
           id="navigation"
-          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full list-none flex-col gap-[15px] bg-[#f6f7f8] p-5 text-center shadow-lg min-[769px]:static min-[769px]:flex min-[769px]:flex-row min-[769px]:gap-[25px] min-[769px]:p-0 min-[769px]:shadow-none`}
+          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full list-none flex-col gap-[15px] bg-[#f6f7f8] p-5 text-center shadow-lg lg:static lg:flex lg:flex-row lg:items-center lg:gap-[25px] lg:p-0 lg:shadow-none`}
         >
           {sitePages.map(({ href, label }) => {
             const active = href === pathname;
@@ -78,13 +78,21 @@ export function SiteHeader() {
                   href={href}
                   aria-current={active ? "page" : undefined}
                   onClick={() => setOpen(false)}
-                  className="block border-0 border-b-2 border-solid border-transparent p-2.5 font-semibold text-resis-navy no-underline transition-colors hover:border-resis-gold aria-[current=page]:border-resis-gold min-[769px]:px-0 min-[769px]:py-2"
+                  className="block border-0 border-b-2 border-solid border-transparent p-2.5 font-semibold text-resis-navy no-underline transition-colors hover:border-resis-gold aria-[current=page]:border-resis-gold lg:px-0 lg:py-2"
                 >
                   {label}
                 </Link>
               </li>
             );
           })}
+          <li>
+            <Link href="/membres" prefetch={false}
+              aria-current={pathname === "/membres" ? "page" : undefined}
+              onClick={() => setOpen(false)}
+              className="block rounded-full bg-resis-navy px-3 py-2 font-semibold whitespace-nowrap text-white no-underline hover:bg-resis-blue">
+              Espace membres
+            </Link>
+          </li>
         </ul>
       </nav>
     </header>

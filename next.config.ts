@@ -13,6 +13,16 @@ const legacyRoutes = {
 };
 
 const nextConfig: NextConfig = {
+  async headers() {
+    return ["/connexion", "/membres", "/admin", "/api/auth/:path*", "/api/espace/:path*"].map((source) => ({
+      source,
+      headers: [
+        { key: "Cache-Control", value: "private, no-store, max-age=0, must-revalidate" },
+        { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        { key: "Referrer-Policy", value: "same-origin" },
+      ],
+    }));
+  },
   async redirects() {
     return Object.entries(legacyRoutes).map(([source, destination]) => ({
       source,

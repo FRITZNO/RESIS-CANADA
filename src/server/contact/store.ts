@@ -5,30 +5,35 @@ import {
   type ContactMessage,
 } from "@/lib/contact";
 import { getDatabase } from "@/server/db";
+import { privateConfig, withPrivateDatabase } from "@/server/private-space";
+import type { Pool } from "pg";
 
 // Force l’interprétation en texte des valeurs commençant par des caractères de formule courants.
 function plainSpreadsheetText(value: string) {
   return /^[=+@-]/.test(value) ? `'${value}` : value;
 }
 
+async function storeInDatabase(database: Pool, message: ContactMessage) {
+  await database.query(
+    `INSERT INTO contact_messages (name, email, phone, region, subject, message)
+     VALUES ($1, $2, $3, $4, $5, $6)`,
+    [message.name, message.email, message.phone || null, message.region || null, message.subject, message.message],
+  );
+  return true;
+}
+
 export async function storeContact(message: ContactMessage): Promise<boolean> {
+  // Le formulaire d’essai refuse tout repli vers une destination de production.
+  if (process.env.RESIS_PRIVATE_MODE) {
+    const config = privateConfig();
+    return config ? withPrivateDatabase(config, (database) => storeInDatabase(database, message)) : false;
+  }
+
   // La configuration PostgreSQL est prioritaire. Une erreur PostgreSQL remonte à la route HTTP.
   const databaseUrl = process.env.DATABASE_URL;
   if (databaseUrl) {
     // La requête paramétrée transmet les valeurs séparément et enregistre les champs facultatifs vides à NULL.
-    await getDatabase(databaseUrl).query(
-      `INSERT INTO contact_messages (name, email, phone, region, subject, message)
-       VALUES ($1, $2, $3, $4, $5, $6)`,
-      [
-        message.name,
-        message.email,
-        message.phone || null,
-        message.region || null,
-        message.subject,
-        message.message,
-      ],
-    );
-    return true;
+    return storeInDatabase(getDatabase(databaseUrl), message);
   }
 
   // Le mode Google utilise le format du script historique, avec les libellés attendus par la feuille.

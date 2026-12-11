@@ -29,6 +29,8 @@ npm start
 
 Le statut des demandes peut être suivi dans PostgreSQL après la migration additive. Voir le [guide d’application et de retour arrière](db/migrations/README.md).
 
+Le [guide de l’espace privé](docs/ESPACE_PRIVE.md) décrit l’annuaire, l’administration et les essais dans une base locale isolée.
+
 Les courriels de confirmation et la reprise des anciennes lignes Google Sheets sont à configurer séparément si souhaité.
 
 ## Compatibilité Google Sheets

@@ -2,6 +2,10 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/site";
 import { HeroCarousel } from "@/components/hero-carousel";
 import { CountUp, Reveal } from "@/components/scroll-effects";
+import { HomeAnnouncement } from "@/components/private/home-announcement";
+
+// L’annonce est publiée au moment de la requête, même si la base est configurée après le build.
+export const dynamic = "force-dynamic";
 
 export const metadata = pageMetadata(
   "Accueil",
@@ -36,6 +40,7 @@ export default function HomePage() {
           </div>
         </div>
       </HeroCarousel>
+      <HomeAnnouncement />
 
       {/* Ces chiffres éditoriaux sont saisis ici. CountUp anime leur affichage à l’écran. */}
       <section className="stats-section">
