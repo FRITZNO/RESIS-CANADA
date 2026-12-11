@@ -116,7 +116,7 @@ export default function NewsPage() {
                           className="h-auto w-full max-w-full"
                         >
                           <source
-                            src="/image/projet-presentation.mp4"
+                            src="/media/projet-presentation.mp4"
                             type="video/mp4"
                           />{" "}
                           Votre navigateur ne supporte pas la lecture

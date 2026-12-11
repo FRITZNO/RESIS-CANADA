@@ -13,6 +13,12 @@ const legacyRoutes = {
 };
 
 const nextConfig: NextConfig = {
+  async rewrites() {
+    return [
+      { source: "/media/pique-nique.mp4", destination: "/image/pique-nique.mp4" },
+      { source: "/media/projet-presentation.mp4", destination: "/image/projet-presentation.mp4" },
+    ];
+  },
   async headers() {
     return ["/connexion", "/membres", "/admin", "/api/auth/:path*", "/api/espace/:path*"].map((source) => ({
       source,

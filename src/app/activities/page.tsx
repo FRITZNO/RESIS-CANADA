@@ -160,7 +160,7 @@ export default function ActivitiesPage() {
           <article className="news-card reverse">
             <div className="news-video">
               <video controls playsInline preload="metadata">
-                <source src="/image/pique-nique.mp4" type="video/mp4" /> Votre
+                <source src="/media/pique-nique.mp4" type="video/mp4" /> Votre
                 navigateur ne supporte pas la lecture vidéo.{" "}
               </video>
             </div>

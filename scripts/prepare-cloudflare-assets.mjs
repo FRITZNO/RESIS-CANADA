@@ -1,9 +1,10 @@
 import { spawnSync } from "node:child_process";
-import { renameSync, statSync } from "node:fs";
+import { renameSync, statSync, writeFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 
 const relativeVideo = "image/pique-nique.mp4";
-const asset = `.cloudflare/output/v1/workers/default/assets/${relativeVideo}`;
+const assets = ".cloudflare/output/v1/workers/default/assets";
+const asset = `${assets}/${relativeVideo}`;
 const limit = 25 * 1024 * 1024;
 
 if (statSync(asset).size > limit) {
@@ -22,3 +23,8 @@ if (statSync(asset).size > limit) {
   // Seule la copie de l’artefact Cloudflare est remplacée.
   renameSync(encoded, asset);
 }
+
+const sizes = Object.fromEntries(
+  [relativeVideo, "image/projet-presentation.mp4"].map((path) => [`/${path}`, statSync(`${assets}/${path}`).size]),
+);
+writeFileSync(`${assets}/resis-video-sizes.json`, JSON.stringify(sizes));
