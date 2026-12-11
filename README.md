@@ -27,6 +27,8 @@ npm start
 2. Copier `.env.example` vers `.env.local`, renseigner `DATABASE_URL`, puis redémarrer Next.js. La variable reste côté serveur.
 3. Depuis `/contact`, envoyer un message de test. L’API `POST /api/contact` valide les champs et confirme la réception après insertion dans `contact_messages`.
 
+Le statut des demandes peut être suivi dans PostgreSQL après la migration additive. Voir le [guide d’application et de retour arrière](db/migrations/README.md).
+
 Les courriels de confirmation et la reprise des anciennes lignes Google Sheets sont à configurer séparément si souhaité.
 
 ## Compatibilité Google Sheets
