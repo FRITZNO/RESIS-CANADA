@@ -1,5 +1,6 @@
 import { betterAuth } from "better-auth";
 import { admin } from "better-auth/plugins/admin";
+import { twoFactor } from "better-auth/plugins/two-factor";
 import type { Pool } from "pg";
 
 export function createPrivateAuth(database: Pool, origin: string, secret: string) {
@@ -21,12 +22,18 @@ export function createPrivateAuth(database: Pool, origin: string, secret: string
     databaseHooks: {
       session: {
         create: {
-          before: async (session) => {
+          before: async (session, context) => {
             const active = await database.query(
               "SELECT 1 FROM public.resis_member_profiles WHERE user_id = $1 AND active",
               [session.userId],
             );
             if (active.rowCount !== 1) return false;
+            const path = context?.path;
+            return { data: {
+              ...session,
+              expiresAt: new Date(Math.min(session.expiresAt.getTime(), Date.now() + 8 * 60 * 60 * 1000)),
+              mfaVerified: path === "/two-factor/verify-totp" || path === "/two-factor/verify-backup-code",
+            } };
           },
         },
       },
@@ -36,9 +43,12 @@ export function createPrivateAuth(database: Pool, origin: string, secret: string
       expiresIn: 8 * 60 * 60,
       disableSessionRefresh: true,
       cookieCache: { enabled: false },
+      additionalFields: {
+        mfaVerified: { type: "boolean", defaultValue: false, input: false },
+      },
     },
     advanced: {
-      cookiePrefix: "resis-prive",
+      cookiePrefix: "resis-prive-mfa",
       useSecureCookies: origin.startsWith("https:"),
       ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] },
     },
@@ -46,10 +56,18 @@ export function createPrivateAuth(database: Pool, origin: string, secret: string
       enabled: true,
       storage: "database",
       modelName: "resis_auth_rate_limit",
-      customRules: { "/sign-in/email": { window: 60, max: 5 } },
+      customRules: {
+        "/sign-in/email": { window: 60, max: 5 },
+        "/two-factor/verify-totp": { window: 60, max: 8 },
+        "/two-factor/verify-backup-code": { window: 60, max: 5 },
+      },
     },
     // Ce plugin sert au provisionnement par un opérateur. Sa route HTTP n’est pas exposée.
-    plugins: [admin()],
+    plugins: [admin(), twoFactor({
+      issuer: "RESIS",
+      twoFactorTable: "resis_auth_two_factor",
+      backupCodeOptions: { storeBackupCodes: "encrypted" },
+    })],
     logger: { disabled: true },
   });
 }

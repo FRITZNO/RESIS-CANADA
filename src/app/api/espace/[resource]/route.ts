@@ -13,7 +13,7 @@ export async function PATCH(request: Request, context: RouteContext<"/api/espace
     return await withPrivateDatabase(config, async (database) => {
       const actor = await privateActor(database, config, request.headers);
       if (!actor) return privateJson({}, 401);
-      if (actor === "denied" || actor.role !== "admin") return privateJson({}, 403);
+      if (typeof actor === "string" || actor.role !== "admin") return privateJson({}, 403);
 
       const raw: unknown = await request.json().catch(() => null);
       if (!raw || typeof raw !== "object" || Array.isArray(raw)) return privateJson({}, 400);

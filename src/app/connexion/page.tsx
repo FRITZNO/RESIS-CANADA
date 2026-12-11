@@ -1,7 +1,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { hiddenFromSearch, PrivateShell, PrivateUnavailable } from "@/components/private/shell";
-import { LoginForm, SignOut } from "@/components/private/forms";
+import { LoginForm, MfaSetupForm, SignOut } from "@/components/private/forms";
 import { privateDestination } from "@/lib/private-space";
 import { privateOperation } from "@/server/private-space";
 
@@ -15,6 +15,8 @@ export default async function LoginPage({ searchParams }: PageProps<"/connexion"
   return (
     <PrivateShell title="Connexion à l’espace RESIS">
       {access.state === "unavailable" ? <PrivateUnavailable /> :
+        access.state === "enroll" ? <MfaSetupForm destination={destination} /> :
+        access.state === "challenge" ? <div className="grid gap-4"><p>Reconnectez-vous pour confirmer le second facteur.</p><SignOut /></div> :
         access.state === "denied" ? <div className="grid gap-4"><p role="alert">Ce compte n’a pas accès à l’espace RESIS. Communiquez avec l’association.</p><SignOut /></div> :
           <LoginForm destination={destination} />}
     </PrivateShell>

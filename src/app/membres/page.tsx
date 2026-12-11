@@ -9,6 +9,7 @@ export const metadata = { title: "Annuaire des membres", robots: hiddenFromSearc
 export default async function MembersPage() {
   const result = await privateOperation(await headers(), "member", directory);
   if (result.state === "anonymous") redirect("/connexion?suite=%2Fmembres");
+  if (result.state === "enroll" || result.state === "challenge") redirect("/connexion?suite=%2Fmembres");
 
   return (
     <PrivateShell title="Annuaire des membres">

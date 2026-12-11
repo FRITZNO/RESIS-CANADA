@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import { createRequire } from "node:module";
 import { Pool } from "pg";
+import { base32 } from "@better-auth/utils/base32";
+import { createOTP } from "@better-auth/utils/otp";
 import { createPrivateAuth } from "../src/server/private-auth.ts";
 
 const origin = process.env.RESIS_PRIVATE_ORIGIN;
@@ -62,11 +64,38 @@ async function login(user, ip) {
   return cookies.map((cookie) => cookie.split(";")[0]).join("; ");
 }
 
+async function enroll(cookie) {
+  assert.equal((await get("/admin", cookie)).status, 307);
+  assert.equal((await patch("annonce", { action: "reset" }, cookie)).status, 403);
+  const response = await send("/api/auth/two-factor/enable", { password }, { cookie });
+  assert.equal(response.status, 200);
+  noStore(response);
+  const { totpURI, backupCodes } = await response.json();
+  const otp = createOTP(base32.decode(new URL(totpURI).searchParams.get("secret")));
+  assert.equal((await send("/api/auth/two-factor/verify-backup-code", { code: backupCodes[0] }, { cookie })).status, 403);
+  const verification = await send("/api/auth/two-factor/verify-totp",
+    { code: await otp.totp(), trustDevice: true }, { cookie });
+  assert.equal(verification.status, 204);
+  const cookies = verification.headers.getSetCookie();
+  assert.ok(cookies.some((value) => value.includes(".session_token=")));
+  assert.ok(cookies.every((value) => !value.includes("trust_device")));
+  assert.equal((await get("/admin", cookie)).status, 307, "la session d’enrôlement est révoquée");
+  return { cookie: cookies.map((value) => value.split(";")[0]).join("; "), backupCodes };
+}
+
+async function startAdminChallenge(user, ip) {
+  const res = await send("/api/auth/sign-in/email", { email: user.email, password },
+    { headers: { ...json, "CF-Connecting-IP": ip } });
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { mfa: true });
+  return res.headers.getSetCookie().map((value) => value.split(";")[0]).join("; ");
+}
+
 function patch(path, body, cookie, headers = json) {
   return send(`/api/espace/${path}`, body, { method: "PATCH", cookie, headers });
 }
 
-async function checkBrowser(member, operator, id) {
+async function checkBrowser(member, operator, id, backupCode) {
   const spec = process.env.RESIS_PLAYWRIGHT_PATH;
   const executablePath = process.env.RESIS_PLAYWRIGHT_EXE;
   if (!spec || !executablePath) {
@@ -97,6 +126,9 @@ async function checkBrowser(member, operator, id) {
     await desktop.getByRole("textbox", { name: "Courriel" }).fill(operator.email);
     await desktop.getByLabel("Mot de passe").fill(password);
     await desktop.getByRole("button", { name: "Se connecter" }).click();
+    await desktop.getByRole("button", { name: "Utiliser un code de secours", exact: true }).click();
+    await desktop.getByLabel("Code de secours", { exact: true }).fill(backupCode);
+    await desktop.getByRole("button", { name: "Vérifier le code", exact: true }).click();
     await desktop.waitForURL("**/admin");
     const message = desktop.getByRole("listitem").filter({ hasText: fakeMessage });
     await message.getByRole("button", { name: "Marquer comme traité" }).click();
@@ -162,7 +194,8 @@ try {
   assert.equal((await send("/api/auth/admin/create-user", {})).status, 404);
 
   const memberCookie = await login(member, "192.0.2.10");
-  const adminCookie = await login(operator, "192.0.2.11");
+  const initialAdmin = await login(operator, "192.0.2.11");
+  const { cookie: adminCookie, backupCodes } = await enroll(initialAdmin);
   assert.equal((await send("/api/auth/sign-in/email", {
     email: inactive.email, password,
   }, { headers: { ...json, "CF-Connecting-IP": "192.0.2.12" } })).ok, false);
@@ -198,8 +231,18 @@ try {
   assert.equal((await patch("annonce", { action: "reset" }, adminCookie)).status, 200);
   assert.ok(!(await (await get("/")).text()).includes(title));
 
-  await checkBrowser(member, operator, newId);
+  await checkBrowser(member, operator, newId, backupCodes[0]);
   assert.equal((await patch("annonce", { action: "reset" }, adminCookie)).status, 200);
+  const challenge = await startAdminChallenge(operator, "192.0.2.30");
+  assert.equal((await get("/admin", challenge)).status, 307);
+  assert.equal((await send("/api/auth/two-factor/disable", { password }, { cookie: adminCookie })).status, 404);
+  const backup = await send("/api/auth/two-factor/verify-backup-code",
+    { code: backupCodes[1] }, { cookie: challenge });
+  assert.equal(backup.status, 204);
+  const retryChallenge = await startAdminChallenge(operator, "192.0.2.31");
+  const used = await send("/api/auth/two-factor/verify-backup-code",
+    { code: backupCodes[1] }, { cookie: retryChallenge });
+  assert.equal(used.ok, false);
 
   const rateStatuses = [];
   const rateIp = `198.51.100.${randomBytes(1)[0] || 1}`;

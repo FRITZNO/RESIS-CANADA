@@ -24,7 +24,7 @@ async function storeInDatabase(database: Pool, message: ContactMessage) {
 
 export async function storeContact(message: ContactMessage): Promise<boolean> {
   // Le formulaire d’essai refuse tout repli vers une destination de production.
-  if (process.env.RESIS_PRIVATE_MODE) {
+  if (process.env.RESIS_PRIVATE_MODE === "local" || process.env.RESIS_PRIVATE_MODE === "preview") {
     const config = privateConfig();
     return config ? withPrivateDatabase(config, (database) => storeInDatabase(database, message)) : false;
   }
@@ -33,6 +33,9 @@ export async function storeContact(message: ContactMessage): Promise<boolean> {
   const databaseUrl = process.env.DATABASE_URL;
   if (databaseUrl) {
     // La requête paramétrée transmet les valeurs séparément et enregistre les champs facultatifs vides à NULL.
+    if (process.env.RESIS_PRIVATE_MODE === "production") {
+      return withPrivateDatabase({ connectionString: databaseUrl }, (database) => storeInDatabase(database, message));
+    }
     return storeInDatabase(getDatabase(databaseUrl), message);
   }
 

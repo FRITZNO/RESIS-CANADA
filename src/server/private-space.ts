@@ -11,7 +11,7 @@ export function privateConfig() {
   const originValue = process.env.RESIS_PRIVATE_ORIGIN;
   const secret = process.env.BETTER_AUTH_SECRET;
   const connectionString = process.env.RESIS_PRIVATE_DATABASE_URL;
-  if ((mode !== "local" && mode !== "preview") || !originValue ||
+  if ((mode !== "local" && mode !== "preview" && mode !== "production") || !originValue ||
       !secret || secret.length < 32 || !connectionString) return null;
 
   try {
@@ -19,21 +19,29 @@ export function privateConfig() {
     const database = new URL(connectionString);
     if (origin.origin !== originValue || database.protocol !== "postgresql:") return null;
     if (Array.from(database.searchParams.keys()).some((key) =>
-      key !== "sslmode" && key !== "channel_binding")) return null;
+      (key !== "sslmode" && key !== "channel_binding") || database.searchParams.getAll(key).length !== 1)) return null;
     if (mode === "local") {
       if (!loopbackHosts.includes(database.hostname) ||
           database.pathname !== "/resis_private_local" ||
           !loopbackHosts.includes(origin.hostname) ||
           !["http:", "https:"].includes(origin.protocol)) return null;
-    } else {
+    } else if (mode === "preview") {
       // L’alias de branche Preview est distinct du domaine Pages de production.
       if (!/^espace-prive\.resis-canada\.pages\.dev$/.test(origin.hostname) ||
           origin.protocol !== "https:" || origin.port ||
           !database.hostname.endsWith(".neon.tech") ||
-          database.pathname !== "/resis_private_preview" ||
+          !["/resis_private_preview", "/resis_private_preview_mfa"].includes(database.pathname) ||
           database.searchParams.get("sslmode") !== "verify-full" ||
           process.env.DATABASE_URL !== connectionString ||
           process.env.CONTACT_GOOGLE_SCRIPT_URL) return null;
+    } else {
+      const publicDatabase = new URL(process.env.DATABASE_URL ?? "");
+      if (origin.origin !== "https://resis-canada.pages.dev" ||
+          !database.hostname.endsWith(".neon.tech") || database.pathname !== "/neondb" ||
+          database.username !== "resis_prod_app" ||
+          database.searchParams.get("sslmode") !== "verify-full" ||
+          publicDatabase.pathname !== database.pathname ||
+          publicDatabase.hostname.replace("-pooler.", ".") !== database.hostname.replace("-pooler.", ".")) return null;
     }
 
     return { origin: origin.origin, secret, connectionString, mode };
@@ -45,7 +53,7 @@ export function privateConfig() {
 type PrivateConfig = NonNullable<ReturnType<typeof privateConfig>>;
 
 export async function withPrivateDatabase<T>(
-  config: PrivateConfig,
+  config: Pick<PrivateConfig, "connectionString">,
   operation: (database: Pool) => Promise<T>,
 ) {
   // Aucun socket conservé entre deux invocations dans le runtime Cloudflare.
@@ -66,7 +74,7 @@ export async function privateActor(
   database: Pool,
   config: PrivateConfig,
   headers: Headers,
-): Promise<{ userId: string; role: AccessRole } | "denied" | null> {
+): Promise<{ userId: string; role: AccessRole } | "denied" | "enroll" | "challenge" | null> {
   const auth = createPrivateAuth(database, config.origin, config.secret);
   const session = await auth.api.getSession({ headers });
   if (!session) return null;
@@ -76,6 +84,15 @@ export async function privateActor(
     [session.user.id],
   );
   const role = result.rows[0]?.access_role;
+  if (role === "admin") {
+    if (!session.user.twoFactorEnabled) return "enroll";
+    if (session.session.mfaVerified !== true) return "challenge";
+    const factor = await database.query(
+      'SELECT 1 FROM public.resis_auth_two_factor WHERE "userId" = $1 AND verified',
+      [session.user.id],
+    );
+    if (factor.rowCount !== 1) return "challenge";
+  }
   return role === "member" || role === "admin" ? { userId: session.user.id, role } : "denied";
 }
 
@@ -100,6 +117,7 @@ export async function privateOperation<T>(
     return await withPrivateDatabase(config, async (database) => {
       const actor = await privateActor(database, config, headers);
       if (!actor) return { state: "anonymous" } as const;
+      if (actor === "enroll" || actor === "challenge") return { state: actor } as const;
       if (actor === "denied" || (role === "admin" && actor.role !== "admin")) {
         return { state: "denied" } as const;
       }

@@ -21,6 +21,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
     home: await announcement(database),
   }));
   if (result.state === "anonymous") redirect("/connexion?suite=%2Fadmin");
+  if (result.state === "enroll" || result.state === "challenge") redirect("/connexion?suite=%2Fadmin");
 
   return (
     <PrivateShell title="Administration">
