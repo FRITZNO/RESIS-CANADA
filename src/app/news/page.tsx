@@ -1,3 +1,8 @@
+import {publicItems} from "@/server/editorial"
+import {defaults} from "@/lib/editorial"
+import {Publications} from "@/components/private/public-items"
+import {connection} from "next/server"
+import {Subscription} from "@/components/private/subscription"
 import Link from "next/link";
 import { pageMetadata } from "@/lib/site";
 import { Reveal } from "@/components/scroll-effects";
@@ -8,21 +13,20 @@ export const metadata = pageMetadata(
   "/news",
 );
 
-export default function NewsPage() {
-  return (
+export default async function NewsPage() {
+  await connection()
+ const items=await publicItems(["newsHeader","news"])
+ const header=items.find(x=>x.kind==="newsHeader")??defaults.newsHeader
+ return (
     <main id="contenu" className="page-news">
       <section className="page-header">
         <div className="header-content">
           <h1>
-            <i className="fas fa-newspaper" aria-hidden="true" /> Actualités
-            &amp; Événements
-          </h1>
-          <p>
-            Restez informés sur les dernières nouvelles, les événements à venir
-            et les projets structurants du réseau RESIS.
-          </p>
+            <i className="fas fa-newspaper" aria-hidden="true" /> {header.title}</h1><p>{header.body}</p>
         </div>
       </section>
+<Publications items={items.filter(x=>x.kind==="news")}/>
+<Subscription/>
 
       {/* L’appel à projets réunit le descriptif, la vidéo, le dossier à télécharger et le lien de soumission. */}
       <section className="featured-news">

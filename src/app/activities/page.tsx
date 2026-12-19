@@ -1,3 +1,7 @@
+import {publicItems} from "@/server/editorial"
+import {defaults} from "@/lib/editorial"
+import {Publications} from "@/components/private/public-items"
+import {connection} from "next/server"
 import Link from "next/link";
 import { pageMetadata, contactDetails } from "@/lib/site";
 import { CountUp, Reveal } from "@/components/scroll-effects";
@@ -8,21 +12,19 @@ export const metadata = pageMetadata(
   "/activities",
 );
 
-export default function ActivitiesPage() {
-  return (
+export default async function ActivitiesPage() {
+  await connection()
+ const items=await publicItems(["activitiesHeader","activities"])
+ const header=items.find(x=>x.kind==="activitiesHeader")??defaults.activitiesHeader
+ return (
     <main id="contenu" className="page-activities">
       <section className="page-header">
         <div className="header-content">
           <h1>
-            <i className="fas fa-calendar-alt" aria-hidden="true" /> Nos
-            activités
-          </h1>
-          <p>
-            Découvrez nos programmes, ateliers et événements pour favoriser
-            l'intégration et la solidarité.
-          </p>
+            <i className="fas fa-calendar-alt" aria-hidden="true" /> {header.title}</h1><p>{header.body}</p>
         </div>
       </section>
+<Publications items={items.filter(x=>x.kind==="activities")}/>
 
       <section className="impact-section">
         <div className="site-container">

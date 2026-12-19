@@ -1,5 +1,6 @@
 "use client";
 
+import { contactDetails } from "@/lib/site";
 import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
 import { regions, type Region } from "@/lib/regions";
@@ -50,11 +51,22 @@ export function Regions() {
           </div>
           <div className="map-container">
             <RegionMap selection={selection} onSelect={setSelection} />
-            <div className="map-instruction">
-              <i className="fas fa-mouse-pointer" aria-hidden="true" /> Cliquez
-              sur une région pour zoomer
-            </div>
           </div>
+          <p className="mb-4 text-center">
+            Siège social · {contactDetails.address}, QC G6P 4B2 ·{" "}
+            <a
+              href={
+                "https://www.google.com/maps/dir/?api=1&destination=" +
+                encodeURIComponent(
+                  contactDetails.address + ", QC G6P 4B2, Canada",
+                )
+              }
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Obtenir l’itinéraire
+            </a>
+          </p>
           <div className="map-legend">
             <div className="legend-item">
               <span className="legend-marker office" /> Siège social

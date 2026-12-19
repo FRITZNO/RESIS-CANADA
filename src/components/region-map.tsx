@@ -12,7 +12,7 @@ import TileLayer from "ol/layer/Tile.js";
 import VectorLayer from "ol/layer/Vector.js";
 import { fromLonLat } from "ol/proj.js";
 import VectorSource from "ol/source/Vector.js";
-import XYZ from "ol/source/XYZ.js";
+import OSM from "ol/source/OSM.js";
 import CircleStyle from "ol/style/Circle.js";
 import Fill from "ol/style/Fill.js";
 import Stroke from "ol/style/Stroke.js";
@@ -32,7 +32,7 @@ function zoomToRegion(map: Map, region: Region) {
 }
 
 // Le fond de carte externe reçoit trois couches locales. Elles représentent les zones, les liaisons et les repères.
-function regionLayers() {
+function regionLayers(source: OSM) {
   const office = regions.find((region) => region.office)!;
   const zones = regions.map((region) => {
     const feature = new Feature(
@@ -85,11 +85,8 @@ function regionLayers() {
 
   return [
     new TileLayer({
-      source: new XYZ({
-        url: "https://{a-c}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-        attributions:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-      }),
+      source,
+      preload: 0,
     }),
     new VectorLayer({ source: new VectorSource({ features: zones }) }),
     new VectorLayer({
@@ -112,17 +109,20 @@ export default function RegionMap({
   const target = useRef<HTMLDivElement>(null);
   const map = useRef<Map | null>(null);
   const [hoveredRegion, setHoveredRegion] = useState<Region>();
+  const [failed, setFailed] = useState(false);
   const visibleRegion = hoveredRegion ?? selection?.region;
 
   useEffect(() => {
     if (!target.current) return;
 
     // React fournit le conteneur. OpenLayers crée et gère la carte à l’intérieur de cet élément.
+    const source = new OSM({ referrerPolicy: "origin-when-cross-origin" });
+    source.on("tileloaderror", () => setFailed(true));
     const instance = new Map({
       target: target.current,
-      layers: regionLayers(),
+      layers: regionLayers(source),
       view: new View({
-        center: fromLonLat([-72, 46.5]),
+        center: fromLonLat([-72.4, 46.1]),
         zoom: 7,
         minZoom: 6,
         maxZoom: 10,
@@ -171,6 +171,12 @@ export default function RegionMap({
         tabIndex={0}
         aria-label="Carte interactive des régions du RESIS"
       />
+      {failed && (
+        <p role="status" className="bg-white p-3">
+          Fond de carte partiellement indisponible. Utilisez le lien
+          d’itinéraire ci-dessous.
+        </p>
+      )}
       {visibleRegion && (
         <div
           role="status"

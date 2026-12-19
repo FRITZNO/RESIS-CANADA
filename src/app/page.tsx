@@ -1,3 +1,6 @@
+import {publicItems} from "@/server/editorial"
+import {Publications} from "@/components/private/public-items"
+import {connection} from "next/server"
 import Link from "next/link";
 import { pageMetadata } from "@/lib/site";
 import { HeroCarousel } from "@/components/hero-carousel";
@@ -13,7 +16,9 @@ export const metadata = pageMetadata(
   "/",
 );
 
-export default function HomePage() {
+export default async function HomePage() {
+ await connection()
+ const notices=await publicItems(["notice"])
   return (
     <main id="contenu" className="page-home">
       {/* Le titre et les boutons viennent de la page. HeroCarousel gère les photos et leur navigation. */}
@@ -40,7 +45,7 @@ export default function HomePage() {
           </div>
         </div>
       </HeroCarousel>
-      <HomeAnnouncement />
+      <HomeAnnouncement /><Publications items={notices}/>
 
       {/* Ces chiffres éditoriaux sont saisis ici. CountUp anime leur affichage à l’écran. */}
       <section className="stats-section">

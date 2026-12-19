@@ -1,3 +1,5 @@
+import {publicItems} from "@/server/editorial"
+import {connection} from "next/server"
 import Link from "next/link";
 import { pageMetadata } from "@/lib/site";
 import { DocumentButton } from "@/components/document-button";
@@ -9,8 +11,10 @@ export const metadata = pageMetadata(
   "/governance",
 );
 
-export default function GovernancePage() {
-  return (
+export default async function GovernancePage() {
+  await connection()
+ const documents=await publicItems(["pdf"])
+ return (
     <main id="contenu" className="page-governance">
       <section className="page-header">
         <div className="header-content">
@@ -312,7 +316,7 @@ export default function GovernancePage() {
       </section>
 
       {/* Les textes consultables sont passés à DocumentButton, qui ouvre la fenêtre de lecture. */}
-      <section className="documents-section">
+      <section className="documents-section" id="documents">
         <div className="site-container">
           <div className="section-title">
             <h2>
@@ -322,6 +326,7 @@ export default function GovernancePage() {
             <p>Retrouvez ici tous les documents officiels de l'organisme</p>
           </div>
           <div className="documents-grid">
+ {documents.map(doc=><article className="document-card" key={doc.id}><i className="fas fa-file-pdf" aria-hidden="true"/><h3>{doc.title}</h3><p>{doc.category} · {doc.day} · {doc.version}</p><a href={"/api/document/"+doc.id} download>Télécharger le PDF</a></article>)}
             <Reveal as="div" className="document-card">
               <i className="fas fa-balance-scale" aria-hidden="true" />
               <h3>Statuts de l'organisme</h3>

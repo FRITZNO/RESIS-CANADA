@@ -10,7 +10,7 @@ export function privateConfig() {
   const mode = process.env.RESIS_PRIVATE_MODE;
   const originValue = process.env.RESIS_PRIVATE_ORIGIN;
   const secret = process.env.BETTER_AUTH_SECRET;
-  const connectionString = process.env.RESIS_PRIVATE_DATABASE_URL;
+  const connectionString = mode==="preview"?process.env.RESIS_EDITORIAL_TEST_URL:process.env.RESIS_PRIVATE_DATABASE_URL;
   if ((mode !== "local" && mode !== "preview" && mode !== "production") || !originValue ||
       !secret || secret.length < 32 || !connectionString) return null;
 
@@ -29,10 +29,10 @@ export function privateConfig() {
       // L’alias de branche Preview est distinct du domaine Pages de production.
       if (!/^espace-prive\.resis-canada\.pages\.dev$/.test(origin.hostname) ||
           origin.protocol !== "https:" || origin.port ||
-          !database.hostname.endsWith(".neon.tech") ||
-          !["/resis_private_preview", "/resis_private_preview_mfa"].includes(database.pathname) ||
+          database.hostname.replace("-pooler.",".")!=="ep-long-sea-bdutcmne.c-8.us-east-2.aws.neon.tech" ||
+          database.pathname!=="/resis_lab_editorial" || database.username!=="resis_lab_editorial_app" ||
           database.searchParams.get("sslmode") !== "verify-full" ||
-          process.env.DATABASE_URL !== connectionString ||
+
           process.env.CONTACT_GOOGLE_SCRIPT_URL) return null;
     } else {
       const publicDatabase = new URL(process.env.DATABASE_URL ?? "");

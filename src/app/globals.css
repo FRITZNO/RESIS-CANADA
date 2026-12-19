@@ -7,6 +7,7 @@
 @import "../styles/pages/activities.css" layer(components);
 @import "../styles/pages/news.css" layer(components);
 @import "../styles/pages/governance.css" layer(components);
+@import "../styles/pages/space.css" layer(components);
 @import "../styles/pages/contact.css" layer(components);
 
 /* Les noms de couleur génèrent les utilitaires Tailwind de la marque, comme text-resis-blue. */
