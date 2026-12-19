@@ -1,3 +1,4 @@
+import { pageTexts } from "@/lib/page-texts";
 import "server-only";
 import type { Pool, PoolClient } from "pg";
 import {
@@ -21,7 +22,7 @@ export function labConfig() {
 }
 
 const projection =
-  "id,series,kind,state,title,body,category,coalesce(event_day::text,'') as day,version,internal,updated::text as revision";
+  "id,series,kind,state,title,body,blocks,category,coalesce(event_day::text,'') as day,version,internal,updated::text as revision";
 export async function publicItems(kinds: Kind[]) {
   const c = labConfig();
   if (!c) return [];
@@ -274,6 +275,22 @@ export async function edit(db: PoolClient, data: Input, actor: string) {
       kind.endsWith("Header") ? 500 : 5000,
       kind === "pdf",
     );
+  const blocks: Record<string, string> = {};
+  if (kind === "newsHeader" || kind === "activitiesHeader") {
+    const entries = data.blocks;
+    requireInput(
+      entries && typeof entries === "object" && !Array.isArray(entries),
+    );
+    for (const [key, value] of Object.entries(entries)) {
+      requireInput(
+        Object.hasOwn(pageTexts[kind], key) &&
+          typeof value === "string" &&
+          value.trim().length > 0 &&
+          value.length <= (key.startsWith("h") ? 180 : 1200),
+      );
+      blocks[key] = value.trim();
+    }
+  }
   const pdf = kind === "pdf";
   const category = pdf ? field(data, "category", 80) : "",
     version = pdf ? field(data, "version", 40) : "";
@@ -322,10 +339,11 @@ export async function edit(db: PoolClient, data: Input, actor: string) {
     version,
     pdf && data.internal === true,
     file,
+    blocks,
   ];
   if (item?.state === "draft") {
     await db.query(
-      "UPDATE public.resis_editions SET title=$1,body=$2,category=$3,event_day=$4,version=$5,internal=$6,file_data=$7,updated=now() WHERE id=$8",
+      "UPDATE public.resis_editions SET title=$1,body=$2,category=$3,event_day=$4,version=$5,internal=$6,file_data=$7,blocks=$8,updated=now() WHERE id=$9",
       [...values, item.id],
     );
   } else {
@@ -338,7 +356,7 @@ export async function edit(db: PoolClient, data: Input, actor: string) {
         ).rows[0]?.series
       : item?.series;
     await db.query(
-      "INSERT INTO public.resis_editions(title,body,category,event_day,version,internal,file_data,kind,series) VALUES($1,$2,$3,$4,$5,$6,$7,$8,COALESCE($9::uuid,gen_random_uuid()))",
+      "INSERT INTO public.resis_editions(title,body,category,event_day,version,internal,file_data,blocks,kind,series) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,COALESCE($10::uuid,gen_random_uuid()))",
       [...values, kind, series ?? null],
     );
   }

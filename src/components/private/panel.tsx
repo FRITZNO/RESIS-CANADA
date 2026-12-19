@@ -1,4 +1,5 @@
 "use client";
+import { pageTexts } from "@/lib/page-texts";
 import { useEffect, useState, type FormEvent } from "react";
 import {
   defaults,
@@ -49,7 +50,8 @@ export function Panel({ tab, data }: { tab: string; data: PanelData }) {
       });
       if (response.ok) {
         sessionStorage.setItem("resisNotice", notice);
-        if (fields.kind) sessionStorage.setItem("resisSection", String(fields.kind));
+        if (fields.kind && tab === "editor")
+          sessionStorage.setItem("resisSection", String(fields.kind));
         location.reload();
         return;
       }
@@ -105,11 +107,12 @@ function Editor({
       items.find((x) => x.state === "published"))
     : undefined;
   const selected = item ?? original;
-  useEffect(()=>{
-    const saved=sessionStorage.getItem("resisSection")
-    if(!docs && saved && saved!=="pdf" && Object.hasOwn(labels,saved))setKind(saved as Kind)
-    sessionStorage.removeItem("resisSection")
-  },[docs])
+  useEffect(() => {
+    const saved = sessionStorage.getItem("resisSection");
+    if (!docs && saved && saved !== "pdf" && Object.hasOwn(labels, saved))
+      setKind(saved as Kind);
+    sessionStorage.removeItem("resisSection");
+  }, [docs]);
   const [archived, toggle] = useState(false);
   const visible = items.filter((e) =>
     archived ? e.state === "archived" : e.state !== "archived",
@@ -185,6 +188,11 @@ function Editor({
                 ) : (
                   <p className="whitespace-pre-wrap">{e.body}</p>
                 )}
+                {Object.values(e.blocks).map((text, i) => (
+                  <p className="mt-2" key={i}>
+                    {text}
+                  </p>
+                ))}
                 <div className="actions mt-4">
                   {(!header || e.state !== "archived") && (
                     <button
@@ -244,6 +252,12 @@ function Composer({
 }) {
   const header = kind === "newsHeader" || kind === "activitiesHeader",
     pdf = kind === "pdf";
+  const [blocks, setBlocks] = useState<Record<string, string>>(
+    item?.blocks ?? {},
+  );
+  const options = header ? Object.entries(pageTexts[kind]) : [];
+  const [block, selectBlock] = useState(options[0]?.[0] ?? "");
+  const original = options.find(([key]) => key === block)?.[1] ?? "";
   const initial = item ?? (header ? defaults[kind] : undefined);
   const [title, setTitle] = useState(initial?.title ?? ""),
     [body, setBody] = useState(initial?.body ?? ""),
@@ -286,6 +300,7 @@ function Composer({
         category,
         internal: form.has("internal"),
         file: encoded,
+        blocks,
       },
       "Brouillon enregistré. Vérifiez-le avant publication.",
     );
@@ -315,6 +330,48 @@ function Composer({
               onChange={(e) => setBody(e.target.value)}
             />
           </label>
+        )}
+        {header && (
+          <details className="min-w-0">
+            <summary className="cursor-pointer font-bold text-resis-blue">
+              Textes de la page ({options.length})
+            </summary>
+            <label>
+              Passage à modifier
+              <select
+                value={block}
+                onChange={(e) => selectBlock(e.target.value)}
+              >
+                {options.map(([key, text], i) => (
+                  <option key={key} value={key}>
+                    {i + 1}. {text.slice(0, 55)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Contenu du passage
+              <textarea
+                rows={4}
+                maxLength={block.startsWith("h") ? 180 : 1200}
+                value={blocks[block] ?? original}
+                onChange={(e) =>
+                  setBlocks({ ...blocks, [block]: e.target.value })
+                }
+              />
+            </label>
+            <button
+              type="button"
+              className="mt-2"
+              onClick={() => {
+                const copy = { ...blocks };
+                delete copy[block];
+                setBlocks(copy);
+              }}
+            >
+              Rétablir ce passage
+            </button>
+          </details>
         )}
         {!header && (
           <label>
@@ -376,6 +433,11 @@ function Composer({
             {[category, day, version].filter(Boolean).join(" · ")}
           </p>
           <p className="whitespace-pre-wrap">{body}</p>
+          {Object.entries(blocks).map(([key, text]) => (
+            <p className="mt-2" key={key}>
+              {text}
+            </p>
+          ))}
         </div>
         {issue && <p role="alert">{issue}</p>}
         <div className="actions">
@@ -562,7 +624,8 @@ function Mail({ data, send }: { data: PanelData; send: Send }) {
         <div className="rubric">Simulation · aucun envoi externe</div>
         <h2>Courriel d’annonce</h2>
         <p>
-          {data.subscribers} abonnement(s) actif(s) ·{" "}
+          {data.subscribers}{" "}
+          {data.subscribers === 1 ? "abonnement actif" : "abonnements actifs"} ·{" "}
           <a href="/news#abonnement" target="_blank">
             Inscription de test ↗
           </a>
@@ -611,8 +674,8 @@ function Mail({ data, send }: { data: PanelData; send: Send }) {
       <section>
         <h2>Boîte de capture</h2>
         <p>
-          {data.campaigns.filter((c) => c.recipient).length} message(s)
-          simulé(s)
+          {data.campaigns.length}{" "}
+          {data.campaigns.length === 1 ? "message simulé" : "messages simulés"}
         </p>
         {data.campaigns.map((c, i) => (
           <article className="panel mt-3" key={i}>

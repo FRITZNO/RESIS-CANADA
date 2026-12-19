@@ -55,7 +55,10 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
           ? await contacts(database, filter, page)
           : { rows: [], hasMore: false },
       panel: tab === "requests" ? null : await loadPanel(database, tab),
-      home: await announcement(database),
+      home:
+        tab === "requests"
+          ? await announcement(database)
+          : { title: "", body: "", visible: false },
     }),
   );
   if (result.state === "anonymous") redirect("/connexion?suite=%2Fadmin");

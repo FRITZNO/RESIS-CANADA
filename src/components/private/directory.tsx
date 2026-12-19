@@ -19,7 +19,7 @@ export function Directory({
           <h2>Notre réseau</h2>
           <p role="status">
             {matches.length}{" "}
-            {matches.length > 1 ? "membres actifs" : "membre actif"} · Réservé
+            {matches.length !== 1 ? "membres actifs" : "membre actif"} · Réservé
             aux membres
           </p>
         </div>

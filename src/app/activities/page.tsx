@@ -1,7 +1,8 @@
-import {publicItems} from "@/server/editorial"
-import {defaults} from "@/lib/editorial"
-import {Publications} from "@/components/private/public-items"
-import {connection} from "next/server"
+import { pageTexts } from "@/lib/page-texts";
+import { publicItems } from "@/server/editorial";
+import { defaults } from "@/lib/editorial";
+import { Publications } from "@/components/private/public-items";
+import { connection } from "next/server";
 import Link from "next/link";
 import { pageMetadata, contactDetails } from "@/lib/site";
 import { CountUp, Reveal } from "@/components/scroll-effects";
@@ -13,18 +14,23 @@ export const metadata = pageMetadata(
 );
 
 export default async function ActivitiesPage() {
-  await connection()
- const items=await publicItems(["activitiesHeader","activities"])
- const header=items.find(x=>x.kind==="activitiesHeader")??defaults.activitiesHeader
- return (
+  await connection();
+  const items = await publicItems(["activitiesHeader", "activities"]);
+  const current = items.find((x) => x.kind === "activitiesHeader");
+  const header = current ?? defaults.activitiesHeader;
+  const copy = { ...pageTexts.activitiesHeader, ...current?.blocks };
+  return (
     <main id="contenu" className="page-activities">
       <section className="page-header">
         <div className="header-content">
           <h1>
-            <i className="fas fa-calendar-alt" aria-hidden="true" /> {header.title}</h1><p>{header.body}</p>
+            <i className="fas fa-calendar-alt" aria-hidden="true" />{" "}
+            {header.title}
+          </h1>
+          <p>{header.body}</p>
         </div>
       </section>
-<Publications items={items.filter(x=>x.kind==="activities")}/>
+      <Publications items={items.filter((x) => x.kind === "activities")} />
 
       <section className="impact-section">
         <div className="site-container">
@@ -54,10 +60,9 @@ export default async function ActivitiesPage() {
         <div className="site-container">
           <div className="section-title">
             <h2>
-              <i className="fas fa-clock" aria-hidden="true" /> Activités
-              réalisées
+              <i className="fas fa-clock" aria-hidden="true" /> {copy.h2_1}
             </h2>
-            <p>Découvrez nos moments forts de l'année écoulée</p>
+            <p>{copy.p_2}</p>
           </div>
 
           <article className="news-card">
@@ -80,9 +85,7 @@ export default async function ActivitiesPage() {
                   Webinaire
                 </span>
               </div>
-              <h2>
-                💼 Gérer &amp; Prospérer – Assurance et fiscalité au Québec
-              </h2>
+              <h2>{copy.h2_3}</h2>
               <p>
                 Un webinaire animé par <strong>Cassandre Hercule</strong>,
                 Conseillère en sécurité financière et partenaire du RESIS.
@@ -119,20 +122,20 @@ export default async function ActivitiesPage() {
               </p>
               <ul>
                 <li>
-                  <i className="fas fa-check-circle" aria-hidden="true" /> Les
-                  bases de l'assurance vie et invalidité
-                </li>
-                <li>
-                  <i className="fas fa-check-circle" aria-hidden="true" /> Les
-                  avantages des comptes d'épargne (REER, CELI, CELIAPP, REEE)
+                  <i className="fas fa-check-circle" aria-hidden="true" />{" "}
+                  {copy.li_4}
                 </li>
                 <li>
                   <i className="fas fa-check-circle" aria-hidden="true" />{" "}
-                  Conseils pour planifier son avenir financier
+                  {copy.li_5}
                 </li>
                 <li>
                   <i className="fas fa-check-circle" aria-hidden="true" />{" "}
-                  Fonctionnement des impôts et crédits au Québec
+                  {copy.li_6}
+                </li>
+                <li>
+                  <i className="fas fa-check-circle" aria-hidden="true" />{" "}
+                  {copy.li_7}
                 </li>
               </ul>
               <div className="webinar-audience">
@@ -176,28 +179,21 @@ export default async function ActivitiesPage() {
                   <i className="fas fa-utensils" aria-hidden="true" /> Loisir
                 </span>
               </div>
-              <h2>🧺 Pique-nique communautaire au Centre-du-Québec</h2>
-              <p>
-                Une magnifique journée de partage et de convivialité réunissant
-                les membres du RESIS et leurs familles au cœur du
-                Centre-du-Québec. Au programme : jeux, échanges, bonne humeur et
-                découvertes culinaires.
-              </p>
+              <h2>{copy.h2_8}</h2>
+              <p>{copy.p_9}</p>
               <ul>
                 <li>
-                  <i className="fas fa-users" aria-hidden="true" /> 12
-                  participants
+                  <i className="fas fa-users" aria-hidden="true" /> {copy.li_10}
                 </li>
                 <li>
-                  <i className="fas fa-child" aria-hidden="true" /> 3 enfants
+                  <i className="fas fa-child" aria-hidden="true" /> {copy.li_11}
                 </li>
                 <li>
-                  <i className="fas fa-handshake" aria-hidden="true" /> 4
-                  nouvelles familles accueillies
+                  <i className="fas fa-handshake" aria-hidden="true" />{" "}
+                  {copy.li_12}
                 </li>
                 <li>
-                  <i className="fas fa-sun" aria-hidden="true" /> Beau temps
-                  toute la journée !
+                  <i className="fas fa-sun" aria-hidden="true" /> {copy.li_13}
                 </li>
               </ul>
               <div className="activity-stats">
@@ -242,14 +238,8 @@ export default async function ActivitiesPage() {
                   Centre-du-Québec
                 </span>
               </div>
-              <h3>🍁 Cabane à sucre &amp; initiation à l'hiver</h3>
-              <p>
-                Une journée de découverte des traditions québécoises, réunissant
-                membres et familles autour d'un repas traditionnel et
-                d'activités hivernales. Entre rires, découvertes et traditions
-                québécoises, cette journée restera gravée comme un moment fort
-                partagé en équipe.
-              </p>
+              <h3>{copy.h3_14}</h3>
+              <p>{copy.p_15}</p>
               <div className="activity-stats">
                 <span>
                   <i className="fas fa-users" aria-hidden="true" /> 10
@@ -294,13 +284,8 @@ export default async function ActivitiesPage() {
                   Québec
                 </span>
               </div>
-              <h3>🏞️ Visite de la Chute Montmorency</h3>
-              <p>
-                Une visite conviviale à la célèbre Chute Montmorency, à Québec.
-                Cette activité a permis aux membres et à leurs familles de
-                découvrir un site emblématique tout en renforçant les liens
-                communautaires.
-              </p>
+              <h3>{copy.h3_16}</h3>
+              <p>{copy.p_17}</p>
               <div className="activity-stats">
                 <span>
                   <i className="fas fa-users" aria-hidden="true" /> 25
@@ -346,11 +331,8 @@ export default async function ActivitiesPage() {
                   Victoriaville + En ligne
                 </span>
               </div>
-              <h3>☕ RESIS Café du soir</h3>
-              <p>
-                Rencontres mensuelles informelles autour d'un café pour
-                échanger, partager et créer des liens.
-              </p>
+              <h3>{copy.h3_18}</h3>
+              <p>{copy.p_19}</p>
               <div className="activity-stats">
                 <span>
                   <i className="fas fa-users" aria-hidden="true" /> 10-20
@@ -396,11 +378,8 @@ export default async function ActivitiesPage() {
                   Granby
                 </span>
               </div>
-              <h3>🦓 Visite du Zoo de Granby</h3>
-              <p>
-                Une journée familiale mémorable pour découvrir la faune et
-                renforcer la cohésion intergénérationnelle.
-              </p>
+              <h3>{copy.h3_20}</h3>
+              <p>{copy.p_21}</p>
               <div className="activity-stats">
                 <span>
                   <i className="fas fa-users" aria-hidden="true" /> 20
@@ -433,17 +412,14 @@ export default async function ActivitiesPage() {
           <div className="section-title dark">
             <h2>
               <i className="fas fa-calendar-week" aria-hidden="true" />{" "}
-              Calendrier des activités à venir
+              {copy.h2_22}
             </h2>
-            <p>
-              Découvrez nos prochains événements (inscription par email ou
-              téléphone)
-            </p>
+            <p>{copy.p_23}</p>
           </div>
           <div className="calendar-grid">
             <Reveal as="div" className="calendar-month">
               <h3>
-                <i className="fas fa-sun" aria-hidden="true" /> Été 2026
+                <i className="fas fa-sun" aria-hidden="true" /> {copy.h3_24}
               </h3>
               <div className="calendar-item">
                 <div className="calendar-date">
@@ -452,7 +428,7 @@ export default async function ActivitiesPage() {
                 </div>
                 <div className="calendar-info">
                   <h4>Fin de semaine en groupe</h4>
-                  <p>Séjour de cohésion en camping / Airbnb</p>
+                  <p>{copy.p_25}</p>
                   <div className="calendar-details">
                     <span>
                       <i className="fas fa-map-marker-alt" aria-hidden="true" />{" "}
@@ -475,7 +451,7 @@ export default async function ActivitiesPage() {
             </Reveal>
             <Reveal as="div" className="calendar-month">
               <h3>
-                <i className="fas fa-leaf" aria-hidden="true" /> Automne 2026
+                <i className="fas fa-leaf" aria-hidden="true" /> {copy.h3_26}
               </h3>
               <div className="calendar-item">
                 <div className="calendar-date">
@@ -484,7 +460,7 @@ export default async function ActivitiesPage() {
                 </div>
                 <div className="calendar-info">
                   <h4>Souper communautaire</h4>
-                  <p>Repas partagé et échanges conviviaux</p>
+                  <p>{copy.p_27}</p>
                   <div className="calendar-details">
                     <span>
                       <i className="fas fa-map-marker-alt" aria-hidden="true" />{" "}
@@ -509,36 +485,36 @@ export default async function ActivitiesPage() {
 
           <div className="webinars-section">
             <h3>
-              <i className="fas fa-laptop-code" aria-hidden="true" /> Webinaires
-              thématiques 2026
+              <i className="fas fa-laptop-code" aria-hidden="true" />{" "}
+              {copy.h3_28}
             </h3>
             <div className="webinar-grid">
               <div className="webinar-item">
                 <div className="webinar-date">26 Mars</div>
                 <div className="webinar-info">
                   <h4>Éducation financière</h4>
-                  <p>Budget, épargne, investissement</p>
+                  <p>{copy.p_29}</p>
                 </div>
               </div>
               <div className="webinar-item">
                 <div className="webinar-date">23 Avril</div>
                 <div className="webinar-info">
                   <h4>Leadership et développement personnel</h4>
-                  <p>Développer son potentiel</p>
+                  <p>{copy.p_30}</p>
                 </div>
               </div>
               <div className="webinar-item">
                 <div className="webinar-date">21 Mai</div>
                 <div className="webinar-info">
                   <h4>Interculturalité</h4>
-                  <p>Mieux vivre ensemble</p>
+                  <p>{copy.p_31}</p>
                 </div>
               </div>
               <div className="webinar-item">
                 <div className="webinar-date">18 Juin</div>
                 <div className="webinar-info">
                   <h4>IA et compétences numériques</h4>
-                  <p>Les outils du futur</p>
+                  <p>{copy.p_32}</p>
                 </div>
               </div>
             </div>
@@ -554,33 +530,27 @@ export default async function ActivitiesPage() {
         <div className="site-container">
           <div className="section-title">
             <h2>
-              <i className="fas fa-chart-line" aria-hidden="true" /> Programmes
-              structurants 2026
+              <i className="fas fa-chart-line" aria-hidden="true" />{" "}
+              {copy.h2_33}
             </h2>
-            <p>
-              Des initiatives pour soutenir l'entrepreneuriat et l'innovation
-              sociale
-            </p>
+            <p>{copy.p_34}</p>
           </div>
           <div className="programs-grid">
             <Reveal as="div" className="program-card">
               <div className="program-icon">
                 <i className="fas fa-rocket" aria-hidden="true" />
               </div>
-              <h3>Incubateur entrepreneurial</h3>
-              <p>
-                Accompagnement des porteurs de projets pour créer des
-                entreprises solidaires et viables.
-              </p>
+              <h3>{copy.h3_35}</h3>
+              <p>{copy.p_36}</p>
               <div className="program-timeline">
                 <span className="timeline-badge">Lancement : Juin 2026</span>
               </div>
               <div className="program-expectations">
                 <strong>Résultats attendus :</strong>
                 <ul>
-                  <li>1 projets accompagnés</li>
-                  <li>1 entreprises créées</li>
-                  <li>10 emplois générés</li>
+                  <li>{copy.li_37}</li>
+                  <li>{copy.li_38}</li>
+                  <li>{copy.li_39}</li>
                 </ul>
               </div>
             </Reveal>
@@ -588,20 +558,17 @@ export default async function ActivitiesPage() {
               <div className="program-icon">
                 <i className="fas fa-globe-americas" aria-hidden="true" />
               </div>
-              <h3>Coopération internationale</h3>
-              <p>
-                Partenariat avec une organisation locale en Haïti pour des
-                actions à fort impact.
-              </p>
+              <h3>{copy.h3_40}</h3>
+              <p>{copy.p_41}</p>
               <div className="program-timeline">
                 <span className="timeline-badge">Appel : Septembre 2026</span>
               </div>
               <div className="program-expectations">
                 <strong>Résultats attendus :</strong>
                 <ul>
-                  <li>1 partenariat signé</li>
-                  <li>1 mission d'échange</li>
-                  <li>2 projets communs</li>
+                  <li>{copy.li_42}</li>
+                  <li>{copy.li_43}</li>
+                  <li>{copy.li_44}</li>
                 </ul>
               </div>
             </Reveal>
@@ -611,11 +578,8 @@ export default async function ActivitiesPage() {
 
       <section className="cta-activities">
         <div className="cta-content">
-          <h2>Participez à nos activités !</h2>
-          <p>
-            Rejoignez notre communauté et profitez de nos programmes
-            d'accompagnement et de nos moments de partage.
-          </p>
+          <h2>{copy.h2_45}</h2>
+          <p>{copy.p_46}</p>
           <div className="cta-buttons">
             <a
               href="https://ee-eu.kobotoolbox.org/x/BrvjTjk1"

@@ -1,6 +1,6 @@
 export const sections = {
-  newsHeader: "En-tête Actualités",
-  activitiesHeader: "En-tête Activités",
+  newsHeader: "Page Actualités",
+  activitiesHeader: "Page Activités",
   news: "Actualité",
   activities: "Activité",
   notice: "Annonce",
@@ -29,6 +29,7 @@ export type Edition = {
   version: string;
   internal: boolean;
   revision: string;
+  blocks: Record<string, string>;
 };
 export type Profile = {
   user_id: string;

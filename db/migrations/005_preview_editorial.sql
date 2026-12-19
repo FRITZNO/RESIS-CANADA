@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS public.resis_editions (
  CHECK ((kind='pdf' AND file_data IS NOT NULL AND octet_length(file_data) BETWEEN 64 AND 1048576)
  OR (kind<>'pdf' AND file_data IS NULL AND length(body)>0))
 );
+ALTER TABLE public.resis_editions ADD COLUMN IF NOT EXISTS blocks jsonb NOT NULL DEFAULT '{}'::jsonb CHECK(jsonb_typeof(blocks)='object');
 CREATE UNIQUE INDEX IF NOT EXISTS resis_one_current ON public.resis_editions(series,state) WHERE state <> 'archived';
 CREATE UNIQUE INDEX IF NOT EXISTS resis_one_header ON public.resis_editions(kind,state) WHERE kind IN ('newsHeader','activitiesHeader') AND state <> 'archived';
 CREATE INDEX IF NOT EXISTS resis_editions_filter ON public.resis_editions(kind,state,updated DESC);
