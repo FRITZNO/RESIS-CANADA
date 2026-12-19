@@ -1,5 +1,5 @@
 import { pageTexts } from "@/lib/page-texts";
-import { publicItems } from "@/server/editorial";
+import { publicItems, simulationEnabled } from "@/server/editorial";
 import { defaults } from "@/lib/editorial";
 import { Publications } from "@/components/private/public-items";
 import { connection } from "next/server";
@@ -31,7 +31,7 @@ export default async function NewsPage() {
         </div>
       </section>
       <Publications items={items.filter((x) => x.kind === "news")} />
-      <Subscription />
+      {simulationEnabled() && <Subscription />}
 
       {/* L’appel à projets réunit le descriptif, la vidéo, le dossier à télécharger et le lien de soumission. */}
       <section className="featured-news">

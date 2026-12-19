@@ -1,4 +1,4 @@
-import { loadPanel } from "@/server/editorial";
+import { loadPanel, simulationEnabled } from "@/server/editorial";
 import { Panel } from "@/components/private/panel";
 import Link from "next/link";
 import { headers } from "next/headers";
@@ -34,7 +34,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
     editor: "Publications",
     documents: "Gouvernance",
     members: "Membres",
-    mail: "Courriels",
+    ...(simulationEnabled() ? { mail: "Courriels" } : {}),
   };
   const tab =
     typeof params.vue === "string" && Object.hasOwn(tabs, params.vue)

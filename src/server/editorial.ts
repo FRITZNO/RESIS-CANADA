@@ -15,16 +15,34 @@ import {
   type PanelData,
 } from "@/lib/editorial";
 
+// La recette locale peut exercer les règles de publication sans accès distant.
+export function simulationEnabled() {
+  const mode = process.env.RESIS_PRIVATE_MODE;
+  return (
+    mode === "preview" ||
+    (mode === "local" && process.env.RESIS_LOCAL_RELEASE !== "1")
+  );
+}
+export function editorialConfig() {
+  const c = privateConfig();
+  if (
+    c?.mode === "production" &&
+    new URL(c.connectionString).hostname.replace("-pooler.", ".") !==
+      "ep-long-sea-bdutcmne.c-8.us-east-2.aws.neon.tech"
+  )
+    return null;
+  return c;
+}
 export function labConfig() {
   const c = privateConfig();
-  if (!c || c.mode === "production") return null;
+  if (!c || !simulationEnabled()) return null;
   return c;
 }
 
 const projection =
   "id,series,kind,state,title,body,blocks,category,coalesce(event_day::text,'') as day,version,internal,updated::text as revision";
 export async function publicItems(kinds: Kind[]) {
-  const c = labConfig();
+  const c = editorialConfig();
   if (!c) return [];
   try {
     return await withPrivateDatabase(
@@ -47,9 +65,10 @@ export async function loadPanel(
   db: Pool,
   tab: string,
 ): Promise<PanelData | null> {
-  if (!labConfig()) return null;
+  if (!editorialConfig() || (tab === "mail" && !simulationEnabled()))
+    return null;
   try {
-    const panel = { ...emptyPanel };
+    const panel = { ...emptyPanel, simulation: simulationEnabled() };
     if (tab === "members") {
       panel.members = (
         await db.query(
@@ -229,7 +248,8 @@ export async function edit(db: PoolClient, data: Input, actor: string) {
   const item = data.id ? await current(db, data) : undefined;
   if (action === "capture") {
     requireInput(
-      item?.kind === "notice" &&
+      simulationEnabled() &&
+        item?.kind === "notice" &&
         item.state === "published" &&
         data.confirm === true,
     );
@@ -328,7 +348,7 @@ export async function edit(db: PoolClient, data: Input, actor: string) {
     );
     requireInput(
       sum.rows[0].n + file!.length <= 20 * maxFile,
-      "Quota de démonstration atteint (20 Mio).",
+      "Quota de documents atteint (20 Mio).",
     );
   }
   const values = [

@@ -405,7 +405,7 @@ function Composer({
               />
             </label>
             <label>
-              PDF fictif · 1 Mio maximum
+              PDF vérifié · 1 Mio maximum
               <input
                 type="file"
                 name="pdf"
@@ -547,16 +547,24 @@ function Members({ data, send }: { data: PanelData; send: Send }) {
             {!item && (
               <>
                 <label>
-                  Courriel de test
+                  {data.simulation
+                    ? "Courriel de test"
+                    : "Courriel de connexion"}
                   <input
                     name="email"
                     type="email"
-                    placeholder="membre@example.test"
+                    placeholder={
+                      data.simulation ? "membre@example.test" : undefined
+                    }
+                    maxLength={254}
                     required
                   />
                 </label>
                 <label>
-                  Mot de passe de test (16 caractères min.)
+                  {data.simulation
+                    ? "Mot de passe de test"
+                    : "Mot de passe initial unique"}{" "}
+                  (16 caractères min.)
                   <input
                     name="pw"
                     type="password"
@@ -567,6 +575,13 @@ function Members({ data, send }: { data: PanelData; send: Send }) {
                   />
                 </label>
               </>
+            )}
+            {!item && !data.simulation && (
+              <p>
+                Vérifiez l’identité et l’accord du membre avant activation.
+                Remettez ses accès par un canal privé. Aucun courriel
+                automatique.
+              </p>
             )}
             {item?.access_role === "admin" ? (
               <p>Le rôle et l’accès administrateur sont protégés.</p>

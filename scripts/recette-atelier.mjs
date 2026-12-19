@@ -13,6 +13,9 @@ export async function verify(origin, accounts, dir) {
       "http://127.0.0.1:3178",
     ].includes(origin),
   );
+  const release =
+    origin === "http://127.0.0.1:3178" &&
+    process.env.RESIS_LOCAL_RELEASE === "1";
   const { chromium } = createRequire(import.meta.url)(
     process.env.RESIS_PLAYWRIGHT_PATH,
   );
@@ -167,7 +170,10 @@ export async function verify(origin, accounts, dir) {
       const newName = "Profil fictif " + run;
       await label(admin, "Nom d’affichage").fill(newName);
       await label(admin, "Fonction approuvée").fill("Médiation");
-      await label(admin, "Courriel de test").fill(run + "@example.test");
+      await label(
+        admin,
+        release ? "Courriel de connexion" : "Courriel de test",
+      ).fill(run + (release ? "@example.org" : "@example.test"));
       await admin.locator("[name=pw]").fill(randomBytes(25).toString("hex"));
       await admin.locator("[name=active]").check();
       await change(admin, button(admin, "Enregistrer le profil"));
@@ -243,7 +249,7 @@ export async function verify(origin, accounts, dir) {
         await shot(visitor, "actualites-mobile");
         await shot(admin, "publications-bureau");
       }
-      if (section !== "Annonces") {
+      if (release || section !== "Annonces") {
         await change(admin, button(article, "Retirer"));
         await go(visitor, path);
         assert.equal(await heading(visitor, name).count(), 0);
@@ -261,13 +267,11 @@ export async function verify(origin, accounts, dir) {
     await label(admin, "Date du document").fill("2026-11-01");
     await label(admin, "Catégorie").fill("Procès-verbal");
     await label(admin, "Version").fill("v1");
-    await admin
-      .locator("input[type=file]")
-      .setInputFiles({
-        name: "fictif.pdf",
-        mimeType: "application/pdf",
-        buffer,
-      });
+    await admin.locator("input[type=file]").setInputFiles({
+      name: "fictif.pdf",
+      mimeType: "application/pdf",
+      buffer,
+    });
     await admin.locator("[name=internal]").check();
     await change(admin, button(admin, "Enregistrer le brouillon"));
     const card = record(admin, title);
@@ -308,53 +312,70 @@ export async function verify(origin, accounts, dir) {
     await go(visitor, "/governance#documents");
     assert.equal(await heading(visitor, title).count(), 0);
     console.log("PDF OK");
-    const address = run + "@example.test",
-      out = "out-" + address;
-    assert.equal(
-      (
-        await post(visitor, "/api/abonnement", {
-          action: "subscribe",
-          email: "sans-" + address,
-          consent: false,
-        })
-      ).status(),
-      400,
-    );
-    for (const target of [out, address, address]) {
-      await go(visitor, "/news#abonnement");
-      await label(visitor, "Courriel fictif").fill(target);
-      await visitor.locator("[name=optin]").check();
-      await button(visitor, "Je m’abonne").click();
-      await link(visitor, "Se désabonner").waitFor();
-      if (target === out) {
-        await link(visitor, "Se désabonner").click();
-        await button(visitor, "Confirmer le désabonnement").click();
-        await visitor.getByText(/a été prise en compte/).waitFor();
+    if (release) {
+      await go(visitor, "/news");
+      assert.equal(await visitor.locator("#abonnement").count(), 0);
+      assert.equal(
+        (
+          await post(visitor, "/api/abonnement", {
+            action: "subscribe",
+            email: "demo@example.test",
+            consent: true,
+          })
+        ).status(),
+        403,
+      );
+      assert.equal(await link(admin, "Courriels").count(), 0);
+      console.log("SIMULATION DÉSACTIVÉE OK");
+    } else {
+      const address = run + "@example.test",
+        out = "out-" + address;
+      assert.equal(
+        (
+          await post(visitor, "/api/abonnement", {
+            action: "subscribe",
+            email: "sans-" + address,
+            consent: false,
+          })
+        ).status(),
+        400,
+      );
+      for (const target of [out, address, address]) {
+        await go(visitor, "/news#abonnement");
+        await label(visitor, "Courriel fictif").fill(target);
+        await visitor.locator("[name=optin]").check();
+        await button(visitor, "Je m’abonne").click();
+        await link(visitor, "Se désabonner").waitFor();
+        if (target === out) {
+          await link(visitor, "Se désabonner").click();
+          await button(visitor, "Confirmer le désabonnement").click();
+          await visitor.getByText(/a été prise en compte/).waitFor();
+        }
       }
-    }
-    await go(admin, "/admin?vue=mail");
-    await admin
-      .locator("#atelier select")
-      .selectOption({ label: "Invitation des bénévoles · " + run });
-    await admin.locator("#atelier input[type=checkbox]").check();
-    await change(admin, button(admin, "Simuler l’envoi"));
-    const sent = record(admin, "Invitation des bénévoles · " + run);
-    assert.equal(await sent.getByText(address, { exact: true }).count(), 1);
-    assert.equal(await sent.getByText(out, { exact: true }).count(), 0);
-    assert.equal(
-      await sent.getByText("sans-" + address, { exact: true }).count(),
-      0,
-    );
-    await sent.first().scrollIntoViewIfNeeded();
-    await shot(admin, "courriels-mobile");
-    await go(admin, "/admin?vue=editor");
-    await button(admin, "Annonces").click();
-    await change(
-      admin,
-      button(record(admin, "Invitation des bénévoles · " + run), "Retirer"),
-    );
+      await go(admin, "/admin?vue=mail");
+      await admin
+        .locator("#atelier select")
+        .selectOption({ label: "Invitation des bénévoles · " + run });
+      await admin.locator("#atelier input[type=checkbox]").check();
+      await change(admin, button(admin, "Simuler l’envoi"));
+      const sent = record(admin, "Invitation des bénévoles · " + run);
+      assert.equal(await sent.getByText(address, { exact: true }).count(), 1);
+      assert.equal(await sent.getByText(out, { exact: true }).count(), 0);
+      assert.equal(
+        await sent.getByText("sans-" + address, { exact: true }).count(),
+        0,
+      );
+      await sent.first().scrollIntoViewIfNeeded();
+      await shot(admin, "courriels-mobile");
+      await go(admin, "/admin?vue=editor");
+      await button(admin, "Annonces").click();
+      await change(
+        admin,
+        button(record(admin, "Invitation des bénévoles · " + run), "Retirer"),
+      );
 
-    console.log("CONSENTEMENT OK");
+      console.log("CONSENTEMENT OK");
+    }
     for (const [size, name] of [
       [desktop, "bureau"],
       [mobile, "mobile"],

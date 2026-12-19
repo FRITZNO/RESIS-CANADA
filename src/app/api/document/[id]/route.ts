@@ -1,4 +1,4 @@
-import { labConfig, uuid } from "@/server/editorial";
+import { editorialConfig, uuid } from "@/server/editorial";
 import {
   privateActor,
   privateCache,
@@ -10,7 +10,7 @@ export async function GET(
   request: Request,
   context: RouteContext<"/api/document/[id]">,
 ) {
-  const config = labConfig(),
+  const config = editorialConfig(),
     { id } = await context.params;
   if (!config || !uuid(id)) return privateJson({}, 404);
   try {

@@ -39,6 +39,7 @@ export type Profile = {
   access_role: "member" | "admin";
 };
 export type PanelData = {
+  simulation: boolean;
   editions: Edition[];
   members: Profile[];
   log: { name: string; actor: string; action: string; day: string }[];
@@ -56,6 +57,7 @@ export const statuses = {
   archived: "Archivé",
 };
 export const emptyPanel: PanelData = {
+  simulation: false,
   editions: [],
   members: [],
   log: [],
