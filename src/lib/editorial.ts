@@ -38,10 +38,16 @@ export type Profile = {
   active: boolean;
   access_role: "member" | "admin";
 };
+export type RegistryEntry = {
+  given_name: string;
+  family_name: string;
+  membership: "régulier" | "associé";
+};
 export type PanelData = {
   simulation: boolean;
   editions: Edition[];
   members: Profile[];
+  registry: RegistryEntry[] | null;
   log: { name: string; actor: string; action: string; day: string }[];
   campaigns: {
     edition: string;
@@ -60,6 +66,7 @@ export const emptyPanel: PanelData = {
   simulation: false,
   editions: [],
   members: [],
+  registry: null,
   log: [],
   campaigns: [],
   subscribers: 0,

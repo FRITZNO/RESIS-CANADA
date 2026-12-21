@@ -165,7 +165,26 @@ export async function verify(origin, accounts, dir) {
       await link(admin, "Traités").click();
       await button(message, "Marquer comme nouveau").waitFor();
       console.log("CONTACT OK");
-      await go(admin, "/admin?vue=members");
+      await go(admin, "/admin?vue=registre");
+      assert.equal(admin.url(), origin + "/admin?vue=members");
+      assert.equal(await link(admin, "Registre sans accès").count(), 0);
+      const list = admin.locator("#member-list");
+      await list.getByText("Avec accès", { exact: true }).first().waitFor();
+      const imported = list
+        .locator("article")
+        .filter({ hasNot: button(admin, "Modifier") });
+      const importedCount = await imported.count();
+      if (importedCount) {
+        await list.getByRole("button", { name: /^Sans accès/ }).click();
+        assert.equal(await imported.count(), importedCount);
+        assert.equal(
+          await imported.getByText("Sans accès", { exact: true }).count(),
+          importedCount,
+        );
+        await list.getByRole("button", { name: /^Avec accès/ }).click();
+        assert.equal(await imported.count(), 0);
+        await list.getByRole("button", { name: /^Tous/ }).click();
+      }
       await shot(admin, "gestion-bureau");
       const newName = "Profil fictif " + run;
       await label(admin, "Nom d’affichage").fill(newName);
@@ -187,6 +206,14 @@ export async function verify(origin, accounts, dir) {
         ).click();
         await admin.locator("[name=active]").setChecked(active);
         await change(admin, button(admin, "Enregistrer le profil"));
+        const updated = list.locator("article").filter({ hasText: newName });
+        await updated
+          .getByText(active ? "Avec accès" : "Sans accès", { exact: true })
+          .waitFor();
+        assert.equal(
+          await updated.getByText(/Compte suspendu/).count(),
+          Number(!active),
+        );
         await go(member, "/membres");
         assert.equal(await heading(member, newName).count(), Number(active));
       }

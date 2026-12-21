@@ -13,6 +13,7 @@ import {
   type Edition,
   type Kind,
   type PanelData,
+  type RegistryEntry,
 } from "@/lib/editorial";
 
 // La recette locale peut exercer les règles de publication sans accès distant.
@@ -70,6 +71,14 @@ export async function loadPanel(
   try {
     const panel = { ...emptyPanel, simulation: simulationEnabled() };
     if (tab === "members") {
+      // Lecture réservée au panneau admin après contrôle MFA. L'annuaire reste séparé.
+      // Si le registre manque, signaler la liste incomplète sans bloquer les comptes.
+      panel.registry = await db
+        .query<RegistryEntry>(
+          "SELECT given_name, family_name, membership FROM public.resis_registry",
+        )
+        .then(({ rows }) => rows)
+        .catch(() => null);
       panel.members = (
         await db.query(
           "SELECT user_id,display_name,approved_function,access_role,active FROM public.resis_member_profiles ORDER BY active DESC,display_name",

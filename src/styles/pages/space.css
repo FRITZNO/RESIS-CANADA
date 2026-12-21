@@ -253,10 +253,52 @@
   background: #edf1f6;
   color: #3f5266;
 }
+.member-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(155px, 36%);
+  gap: 12px;
+  margin: 14px 0;
+}
+.member-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.desk .member-filters button {
+  padding: 9px 12px;
+  font-size: 0.88rem;
+}
+.member-filters span {
+  margin-left: 3px;
+  font-variant-numeric: tabular-nums;
+}
+#member-list .panel {
+  padding: 16px 20px;
+}
+#member-list,
+#member-form {
+  scroll-margin-top: 90px;
+}
+.member-jump {
+  display: none;
+}
+@media (max-width: 440px) {
+  .member-search {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .desk .member-filters button {
+    font-size: 0.81rem;
+    padding: 10px 7px;
+  }
+}
 .editorial-entry p {
   white-space: pre-wrap;
 }
 @media (max-width: 820px) {
+  .member-jump {
+    display: inline-block;
+  }
   .work-grid {
     grid-template-columns: minmax(0, 1fr);
   }

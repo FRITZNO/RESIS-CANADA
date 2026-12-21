@@ -1,5 +1,6 @@
 "use client";
 import { pageTexts } from "@/lib/page-texts";
+import { MemberList } from "./member-list";
 import { useEffect, useState, type FormEvent } from "react";
 import {
   defaults,
@@ -453,56 +454,29 @@ function Composer({
   );
 }
 function Members({ data, send }: { data: PanelData; send: Send }) {
-  const [q, search] = useState(""),
-    [item, choose] = useState<Profile>();
-  const results = data.members.filter((x) =>
-    [x.display_name, x.approved_function]
-      .join(" ")
-      .toLowerCase()
-      .includes(q.trim().toLowerCase()),
-  );
+  const [item, choose] = useState<Profile>();
+  function openForm(profile?: Profile) {
+    choose(profile);
+    requestAnimationFrame(() => {
+      document.getElementById("member-form")?.scrollIntoView();
+      document
+        .querySelector<HTMLInputElement>("#member-form input[name=name]")
+        ?.focus({ preventScroll: true });
+    });
+  }
   return (
     <div className="work-grid">
-      <section>
-        <h2>Gestion des membres</h2>
-        <label className="block my-4">
-          Recherche
-          <input
-            type="search"
-            value={q}
-            placeholder="Nom ou fonction"
-            onChange={(e) => search(e.target.value)}
-          />
-        </label>
-        {!results.length && <p>Aucun résultat.</p>}
-        <div className="grid gap-3">
-          {results.map((p) => (
-            <article className="panel directory-top" key={p.user_id}>
-              <div>
-                <span
-                  className={"badge " + (p.active ? "published" : "archived")}
-                >
-                  {p.active ? "Actif" : "Suspendu"} ·{" "}
-                  {p.access_role === "admin" ? "Admin" : "Membre"}
-                </span>
-                <h3>{p.display_name}</h3>
-                <p>{p.approved_function}</p>
-              </div>
-              <button
-                onClick={() => {
-                  choose(p);
-                  document.getElementById("member-form")?.scrollIntoView();
-                }}
-              >
-                Modifier
-              </button>
-            </article>
-          ))}
-        </div>
-      </section>
+      <MemberList
+        profiles={data.members}
+        registry={data.registry}
+        openForm={openForm}
+      />
       <div className="grid gap-5">
         <section className="panel" id="member-form">
-          <h2>{item ? "Modifier le profil" : "Ajouter un membre"}</h2>
+          <h2>{item ? "Modifier le profil" : "Ajouter un compte"}</h2>
+          <a className="member-jump" href="#member-list">
+            Retour à la liste
+          </a>
           <form
             method="post"
             autoComplete="off"
