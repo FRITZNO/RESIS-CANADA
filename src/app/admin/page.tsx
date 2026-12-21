@@ -1,3 +1,4 @@
+import { Registry } from "@/components/private/registry";
 import { loadPanel, simulationEnabled } from "@/server/editorial";
 import { Panel } from "@/components/private/panel";
 import Link from "next/link";
@@ -34,6 +35,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
     editor: "Publications",
     documents: "Gouvernance",
     members: "Membres",
+    registre: "Registre sans accès",
     ...(simulationEnabled() ? { mail: "Courriels" } : {}),
   };
   const tab =
@@ -54,7 +56,11 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
         tab === "requests"
           ? await contacts(database, filter, page)
           : { rows: [], hasMore: false },
-      panel: tab === "requests" ? null : await loadPanel(database, tab),
+      // Aucune lecture de fiches avant la validation du rôle et du second facteur.
+      registry: tab === "registre" ? (await database.query<{
+        given_name: string; family_name: string; membership: "régulier" | "associé";
+      }>("SELECT given_name, family_name, membership FROM public.resis_registry ORDER BY family_name, given_name")).rows : null,
+      panel: tab === "requests" || tab === "registre" ? null : await loadPanel(database, tab),
       home:
         tab === "requests"
           ? await announcement(database)
@@ -91,7 +97,9 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
               </a>
             ))}
           </nav>
-          {tab !== "requests" ? (
+          {result.data.registry ? (
+            <Registry entries={result.data.registry} />
+          ) : tab !== "requests" ? (
             result.data.panel ? (
               <Panel key={tab} tab={tab} data={result.data.panel} />
             ) : (
